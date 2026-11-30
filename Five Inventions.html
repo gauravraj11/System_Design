@@ -1,0 +1,1691 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Five Inventions</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: a fixed 1280x720 slide stage scaled to fit, with a floating control rail.
+   Palette: blueprint ink + signal amber + data cyan + coral failure + mint success. */
+:root{
+  --bg:#EEF1F6; --grid:#DCE3ED; --panel:#FFFFFF; --panel2:#F5F8FC; --edge:#CBD6E4;
+  --ink:#121C2B; --ink2:#3C4D63; --mute:#6B7D95;
+  --amber:#B4700A; --amberBg:#FDF2DD;
+  --cyan:#0B6E8C; --cyanBg:#E0F1F6;
+  --coral:#B03046; --coralBg:#FCEBEE;
+  --mint:#15704F; --mintBg:#E2F3EB;
+  --violet:#5B45A8; --violetBg:#EDE9FA;
+  --shadow:0 2px 4px rgba(18,28,43,.06),0 12px 28px rgba(18,28,43,.08);
+  --disp:"Space Grotesk",Georgia,serif;
+  --body:"Inter",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#070C15; --grid:#141F31; --panel:#101A29; --panel2:#162335; --edge:#263549;
+  --ink:#E9F0FA; --ink2:#B6C6DA; --mute:#8094AD;
+  --amber:#FFBC57; --amberBg:#2B2008;
+  --cyan:#54CDEC; --cyanBg:#082634;
+  --coral:#FF8099; --coralBg:#30101A;
+  --mint:#5EE0A8; --mintBg:#07291D;
+  --violet:#B7A3F5; --violetBg:#1C1536;
+  --shadow:0 2px 4px rgba(0,0,0,.4),0 14px 36px rgba(0,0,0,.45);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#070C15; --grid:#141F31; --panel:#101A29; --panel2:#162335; --edge:#263549;
+  --ink:#E9F0FA; --ink2:#B6C6DA; --mute:#8094AD;
+  --amber:#FFBC57; --amberBg:#2B2008;
+  --cyan:#54CDEC; --cyanBg:#082634;
+  --coral:#FF8099; --coralBg:#30101A;
+  --mint:#5EE0A8; --mintBg:#07291D;
+  --violet:#B7A3F5; --violetBg:#1C1536;
+  --shadow:0 2px 4px rgba(0,0,0,.4),0 14px 36px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--body);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+#viewport{position:fixed;inset:0;display:grid;place-items:center}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center;transition:transform .18s ease}
+.slide{
+  position:absolute;inset:0;background:var(--panel);border:1px solid var(--edge);border-radius:18px;
+  box-shadow:var(--shadow);padding:52px 60px;overflow:hidden;display:none;flex-direction:column
+}
+.slide.live{display:flex}
+.step{opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease}
+.step.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.step{transition:none}#stage{transition:none}}
+
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin:0 0 14px}
+h1{font-family:var(--disp);font-weight:700;font-size:54px;line-height:1.04;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em}
+h2{font-family:var(--disp);font-weight:700;font-size:37px;line-height:1.1;margin:0 0 8px;text-wrap:balance;letter-spacing:-.015em}
+h3{font-family:var(--disp);font-weight:500;font-size:19px;margin:0 0 6px}
+p{margin:0 0 10px;line-height:1.55;color:var(--ink2);font-size:16px}
+.lead{font-size:19px;color:var(--mute);margin-bottom:20px;max-width:88ch}
+.sm{font-size:14px}
+b,strong{color:var(--ink);font-weight:600}
+code,.mono{font-family:var(--mono)}
+.hr{height:1px;background:var(--edge);margin:14px 0}
+
+.row{display:flex;gap:16px}
+.col{display:flex;flex-direction:column;gap:14px}
+.row.fill>.col{justify-content:center}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.grow{flex:1;min-width:0}
+.fill{flex:1;min-height:0}
+
+.card{background:var(--panel2);border:1px solid var(--edge);border-radius:12px;padding:16px 18px;min-width:0}
+.card.amber{background:var(--amberBg);border-color:var(--amber)}
+.card.cyan{background:var(--cyanBg);border-color:var(--cyan)}
+.card.coral{background:var(--coralBg);border-color:var(--coral)}
+.card.mint{background:var(--mintBg);border-color:var(--mint)}
+.card.violet{background:var(--violetBg);border-color:var(--violet)}
+.card h3{color:var(--ink)}
+.card.amber h3{color:var(--amber)} .card.cyan h3{color:var(--cyan)}
+.card.coral h3{color:var(--coral)} .card.mint h3{color:var(--mint)} .card.violet h3{color:var(--violet)}
+.card p{font-size:14.5px;margin:0}
+.card ul{margin:6px 0 0;padding-left:17px}
+.card li{font-size:14px;line-height:1.5;color:var(--ink2);margin-bottom:4px}
+
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:5px;background:var(--amberBg);color:var(--amber);border:1px solid var(--amber)}
+.tag.c{background:var(--cyanBg);color:var(--cyan);border-color:var(--cyan)}
+.tag.r{background:var(--coralBg);color:var(--coral);border-color:var(--coral)}
+.tag.m{background:var(--mintBg);color:var(--mint);border-color:var(--mint)}
+.tag.v{background:var(--violetBg);color:var(--violet);border-color:var(--violet)}
+
+.big{font-family:var(--disp);font-weight:700;font-size:44px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.statlab{font-size:12.5px;color:var(--mute);margin-top:6px;line-height:1.35}
+
+pre{font-family:var(--mono);font-size:13.5px;line-height:1.6;background:var(--panel2);border:1px solid var(--edge);border-radius:10px;padding:14px 16px;margin:0;overflow-x:auto;color:var(--ink2)}
+pre .k{color:var(--violet)} pre .s{color:var(--mint)} pre .c{color:var(--mute)} pre .n{color:var(--amber)}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:8px 10px;border-bottom:1px solid var(--edge);font-weight:700}
+td{padding:9px 10px;border-bottom:1px solid var(--edge);color:var(--ink2);vertical-align:top;line-height:1.45}
+tr:last-child td{border-bottom:none}
+td b{color:var(--ink)}
+
+/* act opener */
+.act{background:var(--ink);border-color:var(--ink);justify-content:center}
+.act h1{color:var(--panel);font-size:62px}
+.act .eyebrow{color:var(--amber)}
+.act p{color:var(--mute);font-size:19px;max-width:70ch}
+.actno{position:absolute;right:46px;top:30px;font-family:var(--disp);font-weight:700;font-size:170px;line-height:1;color:var(--ink2);opacity:.18}
+
+/* cover */
+.cover{background:var(--ink);border-color:var(--ink);justify-content:center}
+.cover h1{color:var(--panel);font-size:76px;letter-spacing:-.03em}
+.cover .lead{color:var(--mute)}
+.covergrid{position:absolute;inset:0;background-image:radial-gradient(var(--ink2) 1px,transparent 1px);background-size:26px 26px;opacity:.22}
+
+/* diagram primitives */
+.node{border:1.5px solid var(--edge);background:var(--panel);border-radius:9px;padding:10px 12px;text-align:center;font-size:13.5px;font-weight:600;color:var(--ink);min-width:0}
+.node .s{display:block;font-size:11px;font-weight:400;color:var(--mute);margin-top:2px;font-family:var(--mono)}
+.node.a{border-color:var(--amber);background:var(--amberBg);color:var(--amber)}
+.node.c{border-color:var(--cyan);background:var(--cyanBg);color:var(--cyan)}
+.node.r{border-color:var(--coral);background:var(--coralBg);color:var(--coral)}
+.node.m{border-color:var(--mint);background:var(--mintBg);color:var(--mint)}
+.node.v{border-color:var(--violet);background:var(--violetBg);color:var(--violet)}
+.arrow{display:grid;place-items:center;color:var(--mute);font-size:19px;flex:0 0 auto}
+
+/* bit array */
+.bits{display:flex;gap:3px;flex-wrap:wrap}
+.bit{width:30px;height:34px;border:1px solid var(--edge);border-radius:5px;display:grid;place-items:center;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--mute);background:var(--panel2);transition:all .3s ease;position:relative}
+.bit.set{background:var(--amber);border-color:var(--amber);color:var(--panel)}
+.bit.probe{outline:2.5px solid var(--cyan);outline-offset:2px;z-index:2}
+.bit.flash{transform:translateY(-5px) scale(1.1)}
+.bitidx{font-family:var(--mono);font-size:9px;color:var(--mute);text-align:center;width:30px}
+
+/* controls */
+button{font-family:var(--body);font-size:13.5px;font-weight:600;cursor:pointer;border-radius:8px;
+  border:1px solid var(--edge);background:var(--panel);color:var(--ink);padding:8px 13px;transition:.15s}
+button:hover{border-color:var(--amber);color:var(--amber)}
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+button.p{background:var(--amber);border-color:var(--amber);color:#1B1403}
+button.p:hover{filter:brightness(1.08);color:#1B1403}
+button:disabled{opacity:.4;cursor:not-allowed}
+input[type=text]{font-family:var(--mono);font-size:14px;padding:8px 11px;border-radius:8px;border:1px solid var(--edge);background:var(--panel);color:var(--ink);width:100%;min-width:0}
+input[type=text]:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+input[type=range]{width:100%;accent-color:var(--amber)}
+
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:8px;justify-content:center;
+  padding:9px max(14px,env(safe-area-inset-left,0px)) calc(9px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-right,0px));
+  background:color-mix(in srgb,var(--panel) 92%,transparent);border-top:1px solid var(--edge);backdrop-filter:blur(10px);flex-wrap:wrap}
+#bar button{padding:6px 10px;font-size:12.5px}
+#bar .sep{width:1px;height:20px;background:var(--edge)}
+#pos{font-family:var(--mono);font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;min-width:62px;text-align:center}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--amber);z-index:40;transition:width .25s ease}
+
+#grid{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 80px max(16px,env(safe-area-inset-right,0px));display:none;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:12px;align-content:start}
+#grid.on{display:grid}
+.gcard{border:1px solid var(--edge);background:var(--panel);border-radius:9px;padding:11px;cursor:pointer;text-align:left}
+.gcard:hover{border-color:var(--amber)}
+.gcard .gn{font-family:var(--mono);font-size:10px;color:var(--mute)}
+.gcard .gt{font-size:13px;font-weight:600;color:var(--ink);line-height:1.3;margin-top:3px}
+.gcard.cur{border-color:var(--amber);box-shadow:0 0 0 2px var(--amberBg)}
+</style>
+
+<div id="prog"></div>
+<div id="viewport"><div id="stage">
+
+<!-- 1 COVER -->
+<section class="slide cover">
+  <div class="covergrid"></div>
+  <div style="position:relative">
+    <p class="eyebrow">Lecture 18 &nbsp;·&nbsp; System Design and DevOps</p>
+    <h1>Five Inventions</h1>
+    <p class="lead" style="font-size:22px;max-width:74ch">Every one of them exists because something that worked perfectly well on one machine
+      stopped working on two. This is the story of what broke, and what engineers built in response.</p>
+    <div class="row" style="gap:10px;margin-top:26px;flex-wrap:wrap">
+      <span class="tag">01 &nbsp;The Conversation</span>
+      <span class="tag c">02 &nbsp;The Warehouse</span>
+      <span class="tag m">03 &nbsp;The Bouncer</span>
+      <span class="tag v">04 &nbsp;The Ring</span>
+      <span class="tag r">05 &nbsp;The Fleet</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 HOW TO DRIVE -->
+<section class="slide">
+  <p class="eyebrow">Before we start</p>
+  <h2>This deck is a machine. Here is the dashboard.</h2>
+  <p class="lead">Three of these slides are live simulations. Break them on purpose.</p>
+  <div class="g2 fill" style="align-content:center">
+    <div class="card"><h3>Moving through it</h3>
+      <ul><li><b>→</b> or <b>Space</b> — next step, then next slide</li>
+        <li><b>←</b> — back a step</li>
+        <li><b>↑ ↓</b> — jump a whole slide</li>
+        <li><b>G</b> — grid of every slide</li></ul></div>
+    <div class="card amber"><h3>Play / Pause</h3>
+      <ul><li><b>P</b> or the ▶ button runs the deck by itself</li>
+        <li>It advances one step every 6 seconds</li>
+        <li>Press again to stop wherever you are</li></ul></div>
+    <div class="card cyan"><h3>Zoom</h3>
+      <ul><li><b>+</b> and <b>−</b> scale the slide</li>
+        <li>Zoom in on a bit array from the back row</li>
+        <li><b>0</b> resets to fit</li></ul></div>
+    <div class="card violet"><h3>Light / Dark</h3>
+      <ul><li><b>T</b> flips the theme</li>
+        <li>Dark for the projector, light for print</li>
+        <li><b>F</b> for fullscreen</li></ul></div>
+  </div>
+</section>
+
+<!-- 3 THROUGH LINE -->
+<section class="slide">
+  <p class="eyebrow">The through-line</p>
+  <h2>One machine was enough. Then it wasn't.</h2>
+  <p class="lead">Each invention today is an answer to one sentence that used to be true and stopped being true.</p>
+  <div class="col fill" style="gap:10px;justify-content:center">
+    <div class="row step" data-s="1" style="align-items:center;gap:14px">
+      <span class="tag" style="flex:0 0 130px;text-align:center">01 Conversation</span>
+      <p style="margin:0"><b>"The client asks, the server answers."</b> &nbsp;Until the server needed to speak first.</p></div>
+    <div class="row step" data-s="2" style="align-items:center;gap:14px">
+      <span class="tag c" style="flex:0 0 130px;text-align:center">02 Warehouse</span>
+      <p style="margin:0"><b>"Save the file to disk."</b> &nbsp;Until there were twenty disks and the user hit the wrong one.</p></div>
+    <div class="row step" data-s="3" style="align-items:center;gap:14px">
+      <span class="tag m" style="flex:0 0 130px;text-align:center">03 Bouncer</span>
+      <p style="margin:0"><b>"Check if it's in the set."</b> &nbsp;Until the set was 400 GB and the answer was needed in 50 µs.</p></div>
+    <div class="row step" data-s="4" style="align-items:center;gap:14px">
+      <span class="tag v" style="flex:0 0 130px;text-align:center">04 Ring</span>
+      <p style="margin:0"><b>"Server number = hash % N."</b> &nbsp;Until N changed and every key moved at once.</p></div>
+    <div class="row step" data-s="5" style="align-items:center;gap:14px">
+      <span class="tag r" style="flex:0 0 130px;text-align:center">05 Fleet</span>
+      <p style="margin:0"><b>"Loop over the data."</b> &nbsp;Until the loop would have finished sometime next year.</p></div>
+  </div>
+  <div class="card amber step" data-s="6"><p><b>Notice the pattern.</b> Nobody set out to invent a bloom filter or a hash ring. Each one is the
+    cheapest possible escape from a specific, concrete failure. Learn the failure and the invention becomes obvious.</p></div>
+</section>
+
+<!-- 4 ACT 1 -->
+<section class="slide act">
+  <div class="actno">01</div>
+  <p class="eyebrow">Act One</p>
+  <h1>The Conversation</h1>
+  <p>Two machines, one wire, and the question of who is allowed to speak first.</p>
+</section>
+
+<!-- 5 COLD OPEN 1 -->
+<section class="slide">
+  <p class="eyebrow">09:15:00 IST &nbsp;·&nbsp; a trading terminal</p>
+  <h2>Two million screens. Prices change ten times a second.</h2>
+  <p class="lead">The market opens. Every one of those screens must show the same number within a few hundred milliseconds,
+    or somebody trades on a price that no longer exists.</p>
+  <div class="g3 step" data-s="1">
+    <div class="card"><div class="big" style="color:var(--cyan)">2M</div><div class="statlab">screens open at the bell</div></div>
+    <div class="card"><div class="big" style="color:var(--amber)">10/s</div><div class="statlab">price updates per instrument</div></div>
+    <div class="card"><div class="big" style="color:var(--coral)">20M</div><div class="statlab">updates per second to deliver</div></div>
+  </div>
+  <div class="card coral step" data-s="2" style="margin-top:16px"><h3>The obvious design fails immediately</h3>
+    <p>If each screen asks the server "anything new?" every 100 ms, that is <b>20 million requests per second</b>, each carrying
+      a fresh connection, headers and a TLS negotiation — and most of them answer <b>"no, nothing new"</b>.</p></div>
+  <div class="card mint step" data-s="3" style="margin-top:12px"><p><b>The question for the next twenty minutes:</b> who should be allowed to start a message,
+    and what does it cost to open your mouth?</p></div>
+</section>
+
+<!-- 6 CLIENT SERVER -->
+<section class="slide">
+  <p class="eyebrow">The base model</p>
+  <h2>One machine demands. The other does the job.</h2>
+  <div class="row fill" style="align-items:center;gap:24px;margin-top:10px">
+    <div class="col" style="flex:0 0 auto;align-items:center;gap:6px">
+      <div class="node c" style="width:160px;padding:20px 12px">CLIENT<span class="s">demands</span></div>
+    </div>
+    <div class="col grow" style="gap:4px;align-items:center">
+      <span class="mono sm" style="color:var(--mute)">request</span>
+      <div style="height:2px;background:var(--amber);width:100%;position:relative"><span style="position:absolute;right:-1px;top:-4px;color:var(--amber)">▶</span></div>
+      <div style="height:2px;background:var(--cyan);width:100%;position:relative;margin-top:16px"><span style="position:absolute;left:-1px;top:-4px;color:var(--cyan)">◀</span></div>
+      <span class="mono sm" style="color:var(--mute)">response</span>
+    </div>
+    <div class="col" style="flex:0 0 auto;align-items:center;gap:6px">
+      <div class="node a" style="width:160px;padding:20px 12px">SERVER<span class="s">does the job</span></div>
+    </div>
+    <div class="col" style="flex:0 0 310px">
+      <div class="card"><h3>What a demand looks like</h3>
+        <ul><li>give me my profile</li><li>delete the post I made</li><li>spin up one more server</li></ul></div>
+    </div>
+  </div>
+  <div class="g3 step" data-s="1">
+    <div class="card"><h3>The wire</h3><p>Both sit on a shared network. Everything else today is a disagreement about how to use it.</p></div>
+    <div class="card"><h3>Two transports</h3><p><b>TCP</b> and <b>UDP</b>. In application work you reach for TCP essentially every time.</p></div>
+    <div class="card"><h3>Roles, not machines</h3><p>Your API server is a client when it calls the database. The label describes a direction, not a box.</p></div>
+  </div>
+</section>
+
+<!-- 7 TCP TAX -->
+<section class="slide">
+  <p class="eyebrow">TCP</p>
+  <h2>Before you say anything, you pay the handshake tax.</h2>
+  <p class="lead">Three messages to open. Two to close. Nothing useful travels in any of them.</p>
+  <div class="row fill" style="gap:22px">
+    <div class="grow card" style="background:var(--panel)">
+      <h3 style="color:var(--amber)">Setup — three way</h3>
+      <div class="col" style="gap:9px;margin-top:10px">
+        <div class="row" style="align-items:center;gap:10px"><span class="mono sm" style="flex:0 0 58px;color:var(--mute)">client</span>
+          <div style="flex:1;height:2px;background:var(--amber)"></div><span class="mono sm" style="flex:0 0 58px;color:var(--amber)">SYN ▶</span></div>
+        <div class="row" style="align-items:center;gap:10px"><span class="mono sm" style="flex:0 0 58px;color:var(--cyan)">◀ SYN-ACK</span>
+          <div style="flex:1;height:2px;background:var(--cyan)"></div><span class="mono sm" style="flex:0 0 58px;color:var(--mute)">server</span></div>
+        <div class="row" style="align-items:center;gap:10px"><span class="mono sm" style="flex:0 0 58px;color:var(--mute)">client</span>
+          <div style="flex:1;height:2px;background:var(--amber)"></div><span class="mono sm" style="flex:0 0 58px;color:var(--amber)">ACK ▶</span></div>
+      </div>
+      <div class="hr"></div>
+      <p class="sm" style="margin:0"><b>One full round trip gone</b> before a single byte of your data moves.
+        Add TLS on top and it is one or two more.</p>
+    </div>
+    <div class="grow col" style="gap:14px">
+      <div class="card cyan"><h3>Three properties worth remembering</h3>
+        <ul><li>3-way handshake to set up, 2-way to tear down</li>
+          <li>The connection does <b>not</b> close when the data is done</li>
+          <li>It closes on network interruption, or because one side asked</li></ul></div>
+      <div class="card mint"><h3>So a connection can stay open almost forever</h3>
+        <p>That single fact is what WebSockets are built on, and what makes them cheap once established.</p></div>
+      <div class="card step" data-s="1"><h3>The cost in real numbers</h3>
+        <p>Delhi to a Mumbai data centre is roughly <b>25 ms</b> each way. TCP + TLS 1.3 ≈ <b>2 round trips ≈ 100 ms</b>
+          of pure ceremony — before your query even reaches the database.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 HTTP IS A FORMAT -->
+<section class="slide">
+  <p class="eyebrow">Protocols</p>
+  <h2>TCP does not care what you send. HTTP is just a format you both agreed on.</h2>
+  <div class="g2 fill" style="align-content:center">
+    <div class="col" style="gap:14px">
+      <div class="card"><h3>You could invent your own</h3>
+        <p>Nothing stops you. Define the bytes, make the client send them, make the server parse them.</p>
+        <pre style="margin-top:10px"><span class="c">// a protocol you just invented</span>
+<span class="s">"GET_K\n"</span>      <span class="c">→ give me key K</span>
+<span class="s">"SET_K_V\n"</span>    <span class="c">→ store V at K</span></pre>
+        <p class="sm" style="margin-top:10px">Redis essentially did this. Its wire protocol is a few lines of specification.</p></div>
+      <div class="card amber step" data-s="1"><h3>HTTP is popular, not magic</h3>
+        <p>It won because everybody implemented it, not because it is the best possible design.</p></div>
+    </div>
+    <div class="col" style="gap:14px">
+      <div class="card cyan"><h3>HTTP/1.1 — still the most common</h3>
+        <ul><li>Needs a TCP connection before anything happens</li>
+          <li>Connection is typically closed once the response is sent</li>
+          <li>So: close to one new connection per request — and that is expensive</li>
+          <li><code>Connection: keep-alive</code> asks both sides to keep it open</li></ul>
+        <p class="sm" style="margin-top:8px;color:var(--mute)">Asks. Whether the server honours it is the server's business.</p></div>
+      <div class="card step" data-s="2"><h3>The versions, in one line each</h3>
+        <ul><li><b>HTTP/1.1</b> — one request at a time per connection</li>
+          <li><b>HTTP/2</b> — many requests multiplexed over one connection</li>
+          <li><b>HTTP/3</b> — the same, over UDP (QUIC), so one lost packet does not stall everything</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 INTERACTIVE: PROTOCOL RACE -->
+<section class="slide" id="s-race">
+  <p class="eyebrow">Live simulation &nbsp;·&nbsp; 20 seconds of a trading screen</p>
+  <h2>Polling versus WebSocket, on the same timeline</h2>
+  <div class="row" style="gap:10px;align-items:center;margin-bottom:12px">
+    <button class="p" id="raceGo">▶ Run</button>
+    <button id="raceRst">Reset</button>
+    <span class="sm" style="color:var(--mute)">Three real price changes happen at 4.2 s, 11.6 s and 17.1 s. Watch who notices, and when.</span>
+  </div>
+  <div class="fill col" style="gap:14px">
+    <div class="card" style="padding:14px 18px">
+      <div class="row" style="justify-content:space-between;align-items:baseline">
+        <h3 style="color:var(--coral)">Polling — ask every second</h3>
+        <span class="mono sm" id="pollStat" style="color:var(--mute)">0 requests · 0 wasted</span></div>
+      <div id="pollLane" style="position:relative;height:52px;margin-top:8px;border-left:2px solid var(--edge);border-bottom:2px solid var(--edge)"></div>
+    </div>
+    <div class="card" style="padding:14px 18px">
+      <div class="row" style="justify-content:space-between;align-items:baseline">
+        <h3 style="color:var(--mint)">WebSocket — one connection, server pushes</h3>
+        <span class="mono sm" id="wsStat" style="color:var(--mute)">1 connection · 0 messages</span></div>
+      <div id="wsLane" style="position:relative;height:52px;margin-top:8px;border-left:2px solid var(--edge);border-bottom:2px solid var(--edge)"></div>
+    </div>
+    <div class="g3">
+      <div class="card coral"><div class="big" id="rqN">0</div><div class="statlab">requests the client sent</div></div>
+      <div class="card amber"><div class="big" id="wsN">0</div><div class="statlab">wasted "nothing new" replies</div></div>
+      <div class="card mint"><div class="big" id="dlN">—</div><div class="statlab">average delay before the screen updated, polling vs push</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 WEBSOCKET -->
+<section class="slide">
+  <p class="eyebrow">WebSocket</p>
+  <h2>The key feature is not speed. It is that the server may speak first.</h2>
+  <div class="row fill" style="gap:20px">
+    <div class="grow col" style="gap:14px">
+      <div class="card mint"><h3>What actually changes</h3>
+        <ul><li>Bi-directional: either side sends at any moment</li>
+          <li>The server <b>proactively pushes</b> without the client asking</li>
+          <li>No TCP setup per message — so very low latency per update</li>
+          <li>It starts life as an HTTP request, then upgrades the same connection</li></ul></div>
+      <div class="card"><h3>Reach for it whenever you need realtime, low-latency delivery to an end user over the internet</h3>
+        <p class="sm" style="margin-top:6px">Chat. Live likes and viewer counts on a stream. Stock market ticks. Multiplayer cursors in a design tool.
+          Live order tracking.</p></div>
+    </div>
+    <div class="grow col" style="gap:14px">
+      <div class="card step" data-s="1"><h3>The cost nobody mentions</h3>
+        <ul><li>Each connection is <b>state on a server</b> — so a WebSocket server is not stateless</li>
+          <li>A million idle connections still consume memory and file descriptors</li>
+          <li>Your load balancer must support the upgrade and long-lived connections</li>
+          <li>Reconnection, backoff and missed-message replay are now your problem</li></ul></div>
+      <div class="card amber step" data-s="2"><h3>Do not reach for it by reflex</h3>
+        <p>If an update every 30 seconds is fine, plain HTTP polling is simpler, cheaper, and survives every proxy on earth.
+          Realtime is a requirement, not a compliment.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 CHOOSE -->
+<section class="slide">
+  <p class="eyebrow">Choosing</p>
+  <h2>Five ways to move a message, and what each is actually for</h2>
+  <table>
+    <tr><th style="width:15%">Mechanism</th><th style="width:12%">Direction</th><th style="width:38%">Use it when</th><th>Seen in production at</th></tr>
+    <tr><td><b>HTTP request</b></td><td>client asks</td><td>The client knows when it needs something. Ninety percent of all traffic.</td><td>Every REST and GraphQL API you have written</td></tr>
+    <tr><td><b>Short polling</b></td><td>client asks, repeatedly</td><td>Updates are rare and a few seconds of staleness is fine.</td><td>Build status badges, slow job progress</td></tr>
+    <tr><td><b>Server-sent events</b></td><td>server pushes</td><td>One-way streaming to a browser, and you want to keep plain HTTP.</td><td>Token-by-token output in LLM chat interfaces</td></tr>
+    <tr><td><b>WebSocket</b></td><td>both ways</td><td>Both sides send frequently, and latency is the product.</td><td>Trading terminals, chat, multiplayer cursors, live auctions</td></tr>
+    <tr><td><b>UDP / WebRTC</b></td><td>both ways, lossy</td><td>Late data is worthless. A dropped frame beats a delayed one.</td><td>Video calls, live voice, competitive gaming</td></tr>
+  </table>
+  <div class="card cyan step" data-s="1" style="margin-top:14px"><h3>The interview version</h3>
+    <p>"I'd start with HTTP. I'd move to WebSocket only when the server needs to initiate, and I'd accept that this makes
+      that tier stateful and changes how I load balance it."</p></div>
+</section>
+
+<!-- 12 LAB 1 -->
+<section class="slide">
+  <p class="eyebrow">Lab 01</p>
+  <h2>Build the thing you just watched</h2>
+  <div class="g2 fill" style="align-content:center">
+    <div class="card mint"><h3>Task</h3>
+      <p>A page with a live counter. Every connected browser sees the same number change at the same moment.</p>
+      <ul style="margin-top:8px"><li>Express + Socket.IO server</li><li>A button that increments a shared count</li>
+        <li>Open three browser windows and press the button in one</li></ul></div>
+    <div class="card"><h3>Then break it on purpose</h3>
+      <ul><li>Open DevTools → Network → WS and watch the frames</li>
+        <li>Turn off your wifi for five seconds. What happens on reconnect?</li>
+        <li>Now implement the same feature with <code>setInterval</code> polling every second</li>
+        <li>Compare request counts in the Network tab over two minutes</li></ul></div>
+    <div class="card amber" style="grid-column:1/-1"><h3>The number to write in your lab record</h3>
+      <p>Requests made in two minutes, polling versus WebSocket, for the same user experience. That ratio is the whole lecture.</p></div>
+  </div>
+</section>
+
+<!-- 13 ACT 2 -->
+<section class="slide act">
+  <div class="actno">02</div>
+  <p class="eyebrow">Act Two</p>
+  <h1>The Warehouse</h1>
+  <p>Where files go when the server they were uploaded to is no longer the server you are talking to.</p>
+</section>
+
+<!-- 14 COLD OPEN 2 -->
+<section class="slide">
+  <p class="eyebrow">The bug report</p>
+  <h2>"My profile photo works. Sometimes."</h2>
+  <p class="lead">It loads. Refresh, and it 404s. Refresh again, and it is back. The logs show nothing wrong.</p>
+  <div class="row fill" style="gap:20px;align-items:center">
+    <div class="grow col" style="gap:10px;align-items:center">
+      <div class="node c" style="width:130px">user</div>
+      <span class="arrow">▼</span>
+      <div class="node a" style="width:200px">load balancer</div>
+      <div class="row" style="gap:40px;margin-top:12px">
+        <div class="col" style="gap:8px;align-items:center">
+          <div class="node" style="width:130px">server 1</div>
+          <span class="arrow">▼</span>
+          <div class="node m" style="width:130px">disk<span class="s">has a.jpg</span></div></div>
+        <div class="col" style="gap:8px;align-items:center">
+          <div class="node" style="width:130px">server 2</div>
+          <span class="arrow">▼</span>
+          <div class="node r" style="width:130px">disk<span class="s">empty</span></div></div>
+      </div>
+    </div>
+    <div class="grow col" style="gap:14px">
+      <div class="card"><h3>What the code did</h3>
+        <pre><span class="c">// upload</span>
+POST /upload
+  → <span class="s">/home/app/static/a.jpg</span>
+
+<span class="c">// fetch</span>
+GET /static/a.jpg
+  → read <span class="s">/home/app/static/a.jpg</span></pre>
+        <p class="sm" style="margin-top:10px">This is exactly how a <code>/static</code> route works, and it was correct for twenty years.</p></div>
+      <div class="card coral step" data-s="1"><h3>Why it breaks now</h3>
+        <p>The upload landed on server 1. The next request was balanced to server 2. <b>Each server has its own disk.</b>
+          The file is not missing — it is on a machine you are no longer talking to.</p></div>
+      <div class="card amber step" data-s="2"><p><b>Lecture 17 called it stateless servers.</b> This is what state on a server actually looks like when it bites.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 BLOB -->
+<section class="slide">
+  <p class="eyebrow">The fix</p>
+  <h2>Put the file somewhere every server can reach</h2>
+  <p class="lead">An infinitely scalable, network-attached place to keep bytes. That is all blob storage is.</p>
+  <div class="row fill" style="gap:18px;align-items:center">
+    <div class="col" style="gap:18px;flex:0 0 100px;align-items:center">
+      <div class="node c" style="width:90px">user A</div><div class="node c" style="width:90px">user B</div></div>
+    <span class="arrow">▶</span>
+    <div class="node a" style="flex:0 0 70px;padding:36px 8px;writing-mode:vertical-rl">load balancer</div>
+    <span class="arrow">▶</span>
+    <div class="col" style="gap:10px;flex:0 0 130px">
+      <div class="node">API server 1</div><div class="node">API server 2</div><div class="node">API server 3</div>
+      <p class="sm" style="text-align:center;color:var(--violet);margin:2px 0 0"><b>now stateless</b></p></div>
+    <span class="arrow">▶</span>
+    <div class="col" style="flex:0 0 190px;align-items:center;gap:8px">
+      <div class="node m" style="width:100%;padding:28px 10px;font-size:17px">BLOB STORE<span class="s">S3 · GCS · Azure Blob</span></div>
+      <div class="row" style="gap:6px"><span class="tag m">a.jpg</span><span class="tag m">b.mp4</span></div></div>
+    <div class="card grow step" data-s="1"><h3>The rule</h3>
+      <p>Any file that must be reachable by <b>any</b> server is stored in a place reachable by <b>all</b> of them.</p>
+      <div class="hr"></div>
+      <p class="sm">Everything else follows. Servers become disposable. Autoscaling works. A deploy no longer risks a volume.</p></div>
+  </div>
+</section>
+
+<!-- 16 BUCKET KEY -->
+<section class="slide">
+  <p class="eyebrow">The model</p>
+  <h2>Two concepts, and a deliberately tiny API</h2>
+  <div class="card" style="text-align:center;padding:22px">
+    <div class="mono" style="font-size:30px;letter-spacing:-.01em">
+      <span style="color:var(--mute)">s3://</span><span style="color:var(--amber);font-weight:700">insta-images</span><span style="color:var(--mute)">/</span><span style="color:var(--cyan);font-weight:700">user123/72896.png</span></div>
+    <div class="row" style="justify-content:center;gap:120px;margin-top:10px">
+      <span class="sm" style="color:var(--amber);font-weight:600">bucket — a globally unique namespace</span>
+      <span class="sm" style="color:var(--cyan);font-weight:600">key — the full path of the object inside it</span></div>
+  </div>
+  <div class="g2 fill" style="align-content:start;margin-top:16px">
+    <div class="card mint"><h3>What you can do</h3>
+      <ul><li>Create an object</li><li>Replace an object, whole</li><li>Delete an object</li>
+        <li>Read an entire object, or a <b>byte range</b> of it</li></ul>
+      <p class="sm" style="margin-top:8px">Range reads are how video seeking works without downloading the film.</p></div>
+    <div class="card coral"><h3>What you cannot do — this is not a file system</h3>
+      <ul><li>No append. Rewrite the whole object instead.</li>
+        <li>No rename or move. Copy, then delete.</li>
+        <li>No real directories — <code>user123/</code> is just a prefix in the key.</li>
+        <li>No file locking, no partial in-place edits.</li></ul></div>
+    <div class="card cyan step" data-s="1" style="grid-column:1/-1"><h3>Why the API is deliberately poor</h3>
+      <p>Every feature it drops is a feature that would have required coordination between machines. Dropping rename
+        is what buys you eleven nines of durability and effectively unlimited capacity. The restriction <b>is</b> the design.</p></div>
+  </div>
+</section>
+
+<!-- 17 PRESIGNED -->
+<section class="slide">
+  <p class="eyebrow">The part students never get taught</p>
+  <h2>The file should never touch your server at all</h2>
+  <div class="row fill" style="gap:18px">
+    <div class="grow card coral"><h3>What most student projects do</h3>
+      <div class="col" style="gap:7px;margin-top:10px;align-items:center">
+        <div class="node" style="width:100%">browser — 80 MB video</div><span class="arrow">▼</span>
+        <div class="node r" style="width:100%">your Express server<span class="s">holds all 80 MB in memory or /tmp</span></div>
+        <span class="arrow">▼</span><div class="node" style="width:100%">S3</div></div>
+      <div class="hr"></div>
+      <ul><li>The upload is paid for twice, in bandwidth and in time</li>
+        <li>Thirty concurrent uploads and the server falls over</li>
+        <li>Request timeouts, memory spikes, a very unhappy load balancer</li></ul></div>
+    <div class="grow card mint step" data-s="1"><h3>What production does — presigned URLs</h3>
+      <div class="col" style="gap:7px;margin-top:10px;align-items:center">
+        <div class="node" style="width:100%">browser asks your server for permission</div><span class="arrow">▼</span>
+        <div class="node m" style="width:100%">server returns a signed URL<span class="s">a few hundred bytes, valid 10 minutes</span></div>
+        <span class="arrow">▼</span><div class="node c" style="width:100%">browser uploads <b>directly</b> to S3</div></div>
+      <div class="hr"></div>
+      <ul><li>Your server never sees the bytes</li>
+        <li>It still controls <b>who</b> may upload, <b>where</b>, and <b>for how long</b></li>
+        <li>The same trick in reverse gives time-limited private downloads</li></ul></div>
+  </div>
+  <div class="card amber step" data-s="2" style="margin-top:14px"><p><b>Put this in your project.</b> It is about fifteen lines with the AWS SDK, and it is the single clearest signal
+    in a student repository that somebody understood how storage actually works.</p></div>
+</section>
+
+<!-- 18 IN THE WILD 2 -->
+<section class="slide">
+  <p class="eyebrow">In the wild</p>
+  <h2>What sits on top of blob storage</h2>
+  <div class="g3 fill" style="align-content:center">
+    <div class="card cyan"><h3>A streaming service</h3>
+      <p>The film is chunked into thousands of small objects at six bitrates. A CDN caches the popular chunks at the edge.
+        Blob storage is the origin that is almost never hit.</p></div>
+    <div class="card violet"><h3>A design tool</h3>
+      <p>Every image you drop onto a canvas is an object. The document itself is a tiny JSON file that only references keys.</p></div>
+    <div class="card mint"><h3>A data lake</h3>
+      <p>Millions of Parquet files in one bucket, queried in place by Spark. Act Five returns to this.</p></div>
+    <div class="card amber"><h3>Storage classes</h3>
+      <p>Hot, infrequent, archive. A lifecycle rule moves an object automatically after 30 or 90 days. Restoring from
+        the archive tier can take hours — that is the trade you are making for the price.</p></div>
+    <div class="card"><h3>Durability versus availability</h3>
+      <p>S3 advertises eleven nines of <b>durability</b> — your bytes survive. Availability is a different and lower number —
+        the service can still be unreachable while your data is perfectly safe.</p></div>
+    <div class="card coral"><h3>The build-versus-buy story</h3>
+      <p>One well-known file-sync company moved off S3 onto its own hardware and reported saving tens of millions over
+        two years. It took a large team and years of work. The lesson is not "leave S3" — it is that this is only worth
+        doing when storage is literally your product.</p></div>
+  </div>
+</section>
+
+<!-- 19 LAB 2 -->
+<section class="slide">
+  <p class="eyebrow">Lab 02</p>
+  <h2>Upload a file your server never sees</h2>
+  <div class="g2 fill" style="align-content:center">
+    <div class="card mint"><h3>Task</h3>
+      <ul><li>Create a bucket on any S3-compatible service (AWS free tier, or run <b>MinIO</b> in Docker locally)</li>
+        <li><code>GET /presign?name=x.png</code> returns a signed PUT URL</li>
+        <li>The browser PUTs the file straight to that URL</li>
+        <li>Store only the key in your database — never the bytes</li></ul></div>
+    <div class="card"><h3>Prove it worked</h3>
+      <ul><li>Watch the Network tab: the big request goes to the storage host, not to localhost</li>
+        <li>Wait for the URL to expire, retry, and read the error</li>
+        <li>Scale your API to three containers and confirm all three serve the same file</li></ul></div>
+    <div class="card amber" style="grid-column:1/-1"><p><b>MinIO is one Docker command</b> and speaks the S3 API exactly, so nothing here needs a credit card.</p></div>
+  </div>
+</section>
+
+<!-- 20 ACT 3 -->
+<section class="slide act">
+  <div class="actno">03</div>
+  <p class="eyebrow">Act Three</p>
+  <h1>The Bouncer</h1>
+  <p>A structure that can be certain you are not on the list, and never quite certain that you are.</p>
+</section>
+
+<!-- 21 COLD OPEN 3 -->
+<section class="slide">
+  <p class="eyebrow">A content delivery network, measuring its own cache</p>
+  <h2>Three quarters of everything was requested exactly once.</h2>
+  <p class="lead">Engineers at a large CDN analysed their traffic and found that roughly <b>74%</b> of all objects were asked for
+    one single time and then never again. Those objects were being cached anyway — evicting things people actually wanted.</p>
+  <div class="g3 step" data-s="1">
+    <div class="card coral"><div class="big">74%</div><div class="statlab">objects requested exactly once</div></div>
+    <div class="card amber"><div class="big">0</div><div class="statlab">value in caching any of them</div></div>
+    <div class="card cyan"><div class="big">?</div><div class="statlab">how do you know it is a repeat before you have stored it</div></div>
+  </div>
+  <div class="card step" data-s="2" style="margin-top:16px"><h3>The rule they wanted</h3>
+    <p><b>"Only cache an object the second time somebody asks for it."</b> Which requires remembering every URL ever requested —
+      billions of them — and answering "have I seen this?" in microseconds, in memory, on every single request.</p></div>
+  <div class="card mint step" data-s="3" style="margin-top:12px"><p>Storing those URLs is impossible. Answering the question is not. Those two facts are the entire idea.</p></div>
+</section>
+
+<!-- 22 NAIVE SET -->
+<section class="slide">
+  <p class="eyebrow">The naive approach</p>
+  <h2>Keep a set. Check the set. Watch the set eat your memory.</h2>
+  <div class="row fill" style="gap:20px">
+    <div class="grow col" style="gap:14px">
+      <div class="card"><h3>A recommendation feed has the same problem</h3>
+        <p>Do not show a user a reel they have already watched. The obvious design:</p>
+        <pre style="margin-top:8px">u1 → { p1, p4, p7, p1024, p1056, ... }</pre>
+        <p class="sm" style="margin-top:8px">People watch hundreds of items a day. After a year, that set per user is enormous — and there are
+          hundreds of millions of users.</p></div>
+      <div class="card coral step" data-s="1"><h3>Why it is worse than it looks</h3>
+        <p>To check membership you must load the set into memory first. Every check. For every user. On every request
+          to build a feed.</p></div>
+    </div>
+    <div class="grow col" style="gap:14px">
+      <div class="card amber step" data-s="2"><h3>Now the key insight</h3>
+        <p>Once something is watched, <b>it is never un-watched</b>. Nothing is ever removed from this set.</p>
+        <div class="hr"></div>
+        <p>And a wrong answer is cheap. If we wrongly believe you saw a reel, you lose one recommendation out of
+          millions. Nobody is harmed.</p></div>
+      <div class="card mint step" data-s="3"><h3>So we can relax the requirement</h3>
+        <p>We do not need to store the data. We need something that is <b>always right when it says no</b>, and
+          <b>usually right when it says yes</b>. That costs a tiny fraction of the memory.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 HOW IT WORKS -->
+<section class="slide">
+  <p class="eyebrow">Mechanism</p>
+  <h2>A bit array, and a few hash functions</h2>
+  <div class="row" style="gap:28px;align-items:flex-start">
+    <div class="grow col" style="gap:10px">
+      <p class="sm" style="color:var(--mute);margin:0">An 8-bit filter. One hash function. Insert three words.</p>
+      <div class="col" style="gap:2px">
+        <div class="bits" id="demoBits"></div>
+        <div class="row" style="gap:3px" id="demoIdx"></div>
+      </div>
+      <pre style="margin-top:8px">f(<span class="s">"apple"</span>) % 8 → <span class="n">2</span>   <span class="c">set bit 2</span>
+f(<span class="s">"ball"</span>)  % 8 → <span class="n">6</span>   <span class="c">set bit 6</span>
+f(<span class="s">"cat"</span>)   % 8 → <span class="n">2</span>   <span class="c">already 1 — collision, and that is fine</span></pre>
+    </div>
+    <div class="col" style="flex:0 0 480px;gap:12px">
+      <div class="card mint step" data-s="1"><h3>Query "dog" → bit 5</h3>
+        <p><code>filter[5] = 0</code>. A set element would certainly have set that bit.
+          <b>Dog is definitely not present.</b> No disk read. No doubt.</p></div>
+      <div class="card coral step" data-s="2"><h3>Query "elephant" → bit 6</h3>
+        <p><code>filter[6] = 1</code>. But "ball" set that bit, not "elephant".
+          <b>Elephant may be present.</b> You must now go and actually check.</p></div>
+      <div class="card amber step" data-s="3"><h3>The whole contract, in one line</h3>
+        <p>When a bloom filter says <b>no</b>, you can be certain. When it says <b>yes</b>, you still have to look.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 24 INTERACTIVE BLOOM -->
+<section class="slide" id="s-bloom">
+  <p class="eyebrow">Live simulation &nbsp;·&nbsp; 32 bits, 3 hash functions</p>
+  <h2>Break it yourself. Find a false positive.</h2>
+  <div class="row" style="gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap">
+    <input type="text" id="bfIn" placeholder="type a word, then Add" style="flex:0 0 230px" value="mumbai">
+    <button class="p" id="bfAdd">Add to filter</button>
+    <button id="bfChk">Check instead</button>
+    <button id="bfAuto">Add 6 random</button>
+    <button id="bfRst">Reset</button>
+    <span class="sm mono" id="bfHash" style="color:var(--mute)"></span>
+  </div>
+  <div class="col" style="gap:3px;margin-bottom:12px">
+    <div class="bits" id="bfBits"></div>
+    <div class="row" style="gap:3px" id="bfIdx"></div>
+  </div>
+  <div class="row fill" style="gap:14px">
+    <div class="card grow" id="bfVerdict" style="display:grid;place-items:center;text-align:center">
+      <div><div class="big" style="font-size:30px;color:var(--mute)">Add a word, then check one</div>
+        <div class="statlab" id="bfSub">The filter below is empty. Every query answers "definitely not present".</div></div></div>
+    <div class="col" style="flex:0 0 330px;gap:10px">
+      <div class="row" style="gap:10px">
+        <div class="card grow" style="padding:12px"><div class="big" style="font-size:26px" id="bfN">0</div><div class="statlab">words added</div></div>
+        <div class="card grow" style="padding:12px"><div class="big" style="font-size:26px" id="bfBitsSet">0</div><div class="statlab">bits set of 32</div></div></div>
+      <div class="card amber" style="padding:12px"><div class="big" style="font-size:26px" id="bfFpp">0.0%</div>
+        <div class="statlab">chance the next unknown word is wrongly reported present</div></div>
+      <div class="card coral" style="padding:12px"><div class="big" style="font-size:26px" id="bfFound">0</div>
+        <div class="statlab">real false positives you have found</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 25 MATH -->
+<section class="slide">
+  <p class="eyebrow">Sizing it</p>
+  <h2>You choose the error rate, and the size falls out</h2>
+  <div class="row fill" style="gap:20px">
+    <div class="grow col" style="gap:14px">
+      <div class="card"><h3>Four quantities</h3>
+        <table style="margin-top:4px">
+          <tr><td style="width:46px"><b class="mono">n</b></td><td>how many items you expect to insert</td></tr>
+          <tr><td><b class="mono">m</b></td><td>bits in the array</td></tr>
+          <tr><td><b class="mono">k</b></td><td>hash functions per item</td></tr>
+          <tr><td><b class="mono">p</b></td><td>false positive probability you are willing to accept</td></tr>
+        </table></div>
+      <div class="card cyan"><h3>The one number worth memorising</h3>
+        <p>For a 1% false positive rate you need about <b>9.6 bits per item</b>, regardless of how big the items are.</p>
+        <div class="hr"></div>
+        <p class="sm">A URL averages 60 bytes. Storing 1 billion of them in a set: <b>60 GB</b>.
+          In a bloom filter at 1% error: <b>about 1.2 GB</b>. It fits in RAM, and the item size never mattered.</p></div>
+    </div>
+    <div class="grow col" style="gap:14px">
+      <div class="card amber step" data-s="1"><h3>More hashes is not better</h3>
+        <p>Too few and different items collide on the same bits. Too many and the array fills up.
+          The optimum is <code>k = (m/n) × ln 2</code>, which for 1% error is about <b>7</b>.</p></div>
+      <div class="card coral step" data-s="2"><h3>And it degrades, it does not fail</h3>
+        <p>Insert twice as many items as you planned and nothing crashes. The error rate just climbs.
+          That silence is dangerous — a bloom filter past its design size quietly stops being useful while
+          still returning answers.</p></div>
+      <div class="card mint step" data-s="3"><h3>So monitor the fill ratio</h3>
+        <p>Bits set divided by m. Past roughly 50% it is time to rebuild at a larger size.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 26 LIMITS + WILD -->
+<section class="slide">
+  <p class="eyebrow">Limits and sightings</p>
+  <h2>What it refuses to do, and where it is quietly running right now</h2>
+  <div class="g2 fill" style="align-content:center">
+    <div class="card coral"><h3>You cannot delete</h3>
+      <p>Clearing a bit would also delete every other item that happened to hash there.
+        <b>Counting bloom filters</b> use a small counter per slot instead of a bit, which permits removal at four times the memory.</p></div>
+    <div class="card coral"><h3>You cannot list, and you cannot count</h3>
+      <p>There is no way to ask what is inside. The filter can only answer questions you already have the key for.</p></div>
+    <div class="card mint"><h3>Databases — the biggest user</h3>
+      <p>Cassandra, HBase, RocksDB and LevelDB keep a bloom filter per on-disk file. Before reading a file they ask
+        "could this key be in here?" A no saves a disk seek. On a read-heavy table that is most of the performance.</p></div>
+    <div class="card cyan"><h3>Browsers</h3>
+      <p>Safe-browsing checks use a compact local structure so the browser can rule out most URLs instantly
+        and only consult the network for the small number that might match.</p></div>
+    <div class="card violet"><h3>Content delivery networks</h3>
+      <p>The one-hit-wonder filter from the start of this act. Seen once, do not cache. Seen twice, cache it.</p></div>
+    <div class="card amber"><h3>The shape to recognise</h3>
+      <p>Whenever a cheap probabilistic "definitely not" can save you an expensive certain "let me look" — disk seek,
+        network call, database query — a bloom filter belongs in front of it.</p></div>
+  </div>
+</section>
+
+<!-- 27 LAB 3 -->
+<section class="slide">
+  <p class="eyebrow">Lab 03</p>
+  <h2>Thirty lines, and then measure the lie</h2>
+  <div class="row fill" style="gap:18px">
+    <div class="grow card"><h3>Write it</h3>
+      <pre style="margin-top:8px"><span class="k">class</span> BloomFilter {
+  <span class="k">constructor</span>(m = <span class="n">4096</span>, k = <span class="n">3</span>) {
+    <span class="k">this</span>.m = m; <span class="k">this</span>.k = k;
+    <span class="k">this</span>.bits = <span class="k">new</span> Uint8Array(m);
+  }
+  _idx(x, i) { <span class="c">/* hash x with seed i, mod m */</span> }
+  add(x)  { <span class="c">/* set k bits */</span> }
+  has(x)  { <span class="c">/* false if ANY of the k bits is 0 */</span> }
+}</pre></div>
+    <div class="grow col" style="gap:12px">
+      <div class="card mint"><h3>Then run the experiment</h3>
+        <ul><li>Insert 1,000 known words</li>
+          <li>Query 10,000 words you did <b>not</b> insert</li>
+          <li>Count how many wrongly come back true — that is your measured false positive rate</li>
+          <li>Compare it against the predicted <code>(1 − e<sup>−kn/m</sup>)<sup>k</sup></code></li></ul></div>
+      <div class="card amber"><h3>Then plot it</h3>
+        <p>Measured false positive rate on the y-axis, number of items inserted on the x-axis, for m = 1024, 4096 and 16384.
+          Three curves on one chart. That plot is your submission.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 28 ACT 4 -->
+<section class="slide act">
+  <div class="actno">04</div>
+  <p class="eyebrow">Act Four</p>
+  <h1>The Ring</h1>
+  <p>One algorithm, one problem: deciding which machine owns which piece of data, when the number of machines keeps changing.</p>
+</section>
+
+<!-- 29 COLD OPEN 4 -->
+<section class="slide">
+  <p class="eyebrow">The incident</p>
+  <h2>"We added one cache server, and the database fell over."</h2>
+  <p class="lead">Nine cache nodes serving 180,000 reads a second at a 96% hit rate. A tenth node is added at 2 pm to
+    prepare for a sale. Within four seconds the database is taking the full load and the site is down.</p>
+  <div class="row fill" style="gap:16px;align-items:center">
+    <div class="card grow coral step" data-s="1"><div class="big">9 → 10</div><div class="statlab">one node added, a routine change</div></div>
+    <span class="arrow step" data-s="2">▶</span>
+    <div class="card grow coral step" data-s="2"><div class="big">90%</div><div class="statlab">of all keys changed owner instantly</div></div>
+    <span class="arrow step" data-s="3">▶</span>
+    <div class="card grow coral step" data-s="3"><div class="big">4%</div><div class="statlab">cache hit rate, down from 96%</div></div>
+    <span class="arrow step" data-s="4">▶</span>
+    <div class="card grow coral step" data-s="4"><div class="big">25×</div><div class="statlab">read load arriving at the database</div></div>
+  </div>
+  <div class="card amber step" data-s="5" style="margin-top:16px"><h3>Nobody deleted any data</h3>
+    <p>Every cached value was still sitting in memory, perfectly intact. The problem was purely that the fleet had
+      changed its mind about <b>who owns what</b>. The next three slides are about why that happened, and the fix.</p></div>
+</section>
+
+<!-- 30 MOD N -->
+<section class="slide">
+  <p class="eyebrow">Hash-based ownership</p>
+  <h2>The simple scheme, which is correct and usually fine</h2>
+  <div class="row fill" style="gap:20px">
+    <div class="grow col" style="gap:12px">
+      <div class="card"><h3>How a proxy picks a node</h3>
+        <pre style="margin-top:6px">node = hash(key) % N</pre>
+        <p class="sm" style="margin-top:8px">SHA-256 or SHA-128 are usual. This is <b>not a service</b> — it is a few lines
+          of code running inside the proxy or the load balancer. A function, nothing more.</p></div>
+      <div class="card mint"><h3>Six keys, three nodes</h3>
+        <table style="margin-top:4px">
+          <tr><th>key</th><th>hash % 3</th><th>owner</th></tr>
+          <tr><td class="mono">k1</td><td class="mono">2</td><td><b>node 2</b></td></tr>
+          <tr><td class="mono">k2</td><td class="mono">0</td><td><b>node 0</b></td></tr>
+          <tr><td class="mono">k3</td><td class="mono">1</td><td><b>node 1</b></td></tr>
+          <tr><td class="mono">k4</td><td class="mono">2</td><td><b>node 2</b></td></tr>
+          <tr><td class="mono">k5</td><td class="mono">1</td><td><b>node 1</b></td></tr>
+          <tr><td class="mono">k6</td><td class="mono">0</td><td><b>node 0</b></td></tr>
+        </table></div>
+    </div>
+    <div class="grow col" style="gap:12px">
+      <div class="card cyan"><h3>For stateless work this is perfectly good</h3>
+        <p>If the nodes are interchangeable API servers, it does not matter which one you reach. Any node can serve
+          any request. Change N freely.</p></div>
+      <div class="card coral step" data-s="1"><h3>For stateful work it is a trap</h3>
+        <p>When the nodes <b>store</b> something — cache entries, shards of a database, user sessions — the proxy cannot
+          just forward to an arbitrary node, because that node does not have the data.</p>
+        <div class="hr"></div>
+        <p><b>Change N and the arithmetic changes for nearly every key at once.</b></p></div>
+      <div class="card amber step" data-s="2"><p>With 9 nodes going to 10, roughly <b>9 keys in every 10</b> are suddenly
+        expected to live somewhere they have never been. That is the incident on the previous slide.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 31 RING IDEA -->
+<section class="slide">
+  <p class="eyebrow">The invention</p>
+  <h2>Bend the hash space into a circle</h2>
+  <div class="row fill" style="gap:24px;align-items:center">
+    <div style="flex:0 0 330px">
+      <svg viewBox="0 0 320 320" width="100%" aria-label="A hash ring with three nodes and two keys">
+        <circle cx="160" cy="160" r="112" fill="none" stroke="var(--edge)" stroke-width="2"/>
+        <g font-family="JetBrains Mono, monospace" font-size="11" fill="var(--mute)">
+          <text x="160" y="32" text-anchor="middle">0</text>
+          <text x="294" y="164" text-anchor="middle">4</text>
+          <text x="160" y="300" text-anchor="middle">8</text>
+          <text x="22" y="164" text-anchor="middle">12</text>
+        </g>
+        <rect x="222" y="72" width="46" height="18" rx="4" fill="var(--amber)"/>
+        <text x="245" y="85" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="var(--panel)">n0 · 3</text>
+        <rect x="136" y="258" width="46" height="18" rx="4" fill="var(--cyan)"/>
+        <text x="159" y="271" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="var(--panel)">n2 · 8</text>
+        <rect x="42" y="104" width="46" height="18" rx="4" fill="var(--violet)"/>
+        <text x="65" y="117" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="var(--panel)">n1 · 12</text>
+        <circle cx="160" cy="48" r="6" fill="var(--mint)"/>
+        <text x="160" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--mint)">k1 (0)</text>
+        <circle cx="64" cy="216" r="6" fill="var(--mint)"/>
+        <text x="58" y="238" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--mint)">k2 (10)</text>
+        <path d="M168 50 A 112 112 0 0 1 228 76" fill="none" stroke="var(--mint)" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <path d="M70 210 A 112 112 0 0 1 134 264" fill="none" stroke="var(--mint)" stroke-width="2.5" stroke-dasharray="4 3"/>
+      </svg>
+    </div>
+    <div class="grow col" style="gap:12px">
+      <div class="card"><h3>The construction</h3>
+        <ul><li>A hash function has a fixed range — say 0 to 2<sup>128</sup>. Treat it as <b>cyclic</b>: after the maximum, you are back at zero.</li>
+          <li>Each <b>node</b> takes a position on the circle by hashing its own IP address.</li>
+          <li>Each <b>key</b> takes a position by hashing the key.</li>
+          <li>A key is owned by the <b>first node clockwise</b> from its position.</li></ul></div>
+      <div class="card mint step" data-s="1"><h3>Reading the picture</h3>
+        <p><code>k1</code> lands at 0 → the next node clockwise is <b>n0 at slot 3</b>.<br>
+           <code>k2</code> lands at 10 → the next node clockwise is <b>n1 at slot 12</b>.</p></div>
+      <div class="card amber step" data-s="2"><h3>And the implementation is boring</h3>
+        <p>A sorted array of node positions and a <b>binary search</b> for the first entry greater than the key's hash,
+          wrapping to index 0 if there is none. That is the whole algorithm.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 32 INTERACTIVE RING -->
+<section class="slide" id="s-ring">
+  <p class="eyebrow">Live simulation &nbsp;·&nbsp; 16 keys on a 64-slot ring</p>
+  <h2>Add and remove nodes. Watch how little moves.</h2>
+  <div class="row fill" style="gap:18px">
+    <div style="flex:0 0 384px"><svg id="ringSvg" viewBox="0 0 360 360" width="100%" aria-label="Interactive consistent hashing ring"></svg></div>
+    <div class="grow col" style="gap:11px">
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <button class="p" id="rAdd">+ Add node</button>
+        <button id="rDel">− Remove node</button>
+        <button id="rVn">Virtual nodes: off</button>
+        <button id="rRst">Reset</button>
+      </div>
+      <div class="row" style="gap:11px">
+        <div class="card grow mint" style="padding:13px"><div class="big" style="font-size:30px" id="rMoved">—</div>
+          <div class="statlab">keys that changed owner, <b>consistent hashing</b></div></div>
+        <div class="card grow coral" style="padding:13px"><div class="big" style="font-size:30px" id="rModN">—</div>
+          <div class="statlab">keys that would have moved with <b>hash % N</b></div></div>
+      </div>
+      <div class="card" id="rDist" style="padding:13px"><h3 style="margin-bottom:8px">Load per node</h3></div>
+      <div class="card amber" style="padding:13px"><p class="sm" id="rNote" style="margin:0">Press <b>Add node</b> and compare the two
+        counters. Then switch virtual nodes on and watch the load bars even out.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 33 SCALING -->
+<section class="slide">
+  <p class="eyebrow">Scaling up and down</p>
+  <h2>Only one neighbour is ever affected</h2>
+  <div class="g2" style="gap:18px">
+    <div class="card mint"><h3>Adding a node</h3>
+      <p>A new node hashes to slot 1, landing between node 1 at slot 12 and node 0 at slot 3.</p>
+      <ul style="margin-top:8px"><li>Keys hashing between 12 and 1 now belong to the new node instead of node 0</li>
+        <li><b>Every other key stays exactly where it is</b></li></ul>
+      <div class="hr"></div>
+      <p class="sm"><b>Operationally:</b> snapshot node 0 → create the new node from it → delete the keys each no longer owns.</p></div>
+    <div class="card coral"><h3>Removing a node</h3>
+      <p>Node 0 is taken out of the ring.</p>
+      <ul style="margin-top:8px"><li>Everything it owned passes to the next node clockwise</li>
+        <li><b>No other node is touched</b></li></ul>
+      <div class="hr"></div>
+      <p class="sm"><b>Operationally:</b> copy node 0's data to its clockwise neighbour → remove node 0 from the ring → delete it.</p></div>
+  </div>
+  <div class="row" style="gap:16px;margin-top:16px">
+    <div class="card grow violet step" data-s="1"><h3>Virtual nodes</h3>
+      <p>With one position per node the circle is lumpy — one node may own a third of the ring by accident. So each
+        physical node claims <b>100 to 200 positions</b>, hashing <code>ip#1</code>, <code>ip#2</code> and so on.
+        Averaging many small arcs gives a near-even split, and removing a node spreads its load across all the others
+        rather than dumping it on one unlucky neighbour.</p></div>
+    <div class="card grow cyan step" data-s="2"><h3>What the ring does not do</h3>
+      <p>It tells you which node <b>should</b> own a key. It does not move the data, replicate it, or notice that
+        a node is down. Those are separate jobs — which is exactly why the algorithm is so small and so widely reused.</p></div>
+  </div>
+</section>
+
+<!-- 34 IN THE WILD 4 + LAB -->
+<section class="slide">
+  <p class="eyebrow">In the wild, and Lab 04</p>
+  <h2>Where the ring is turning right now</h2>
+  <div class="g3" style="margin-bottom:16px">
+    <div class="card"><h3>Distributed databases</h3>
+      <p>DynamoDB and Cassandra place partitions on a ring and use it to decide both the owner and the
+        replicas — the next few nodes clockwise.</p></div>
+    <div class="card"><h3>Cache fleets</h3>
+      <p>The original use. Client libraries for Memcached and Redis clusters ship consistent hashing precisely so
+        the 2 pm incident does not happen.</p></div>
+    <div class="card"><h3>Load balancers</h3>
+      <p>Envoy offers <code>RING_HASH</code> and <code>MAGLEV</code> for when a request must keep reaching
+        the same backend. The sticky-session problem from Lecture 17, solved properly.</p></div>
+  </div>
+  <div class="card mint"><h3>Lab 04 — implement it, in about forty lines</h3>
+    <div class="g2" style="margin-top:8px;gap:18px">
+      <ul style="margin:0;padding-left:17px"><li>Two arrays: sorted slot positions, and the node name at each position</li>
+        <li><code>addNode(name)</code> — hash <code>name#0 … name#149</code>, insert, keep sorted</li>
+        <li><code>getNode(key)</code> — binary search for the first slot ≥ hash(key), wrapping to 0</li></ul>
+      <ul style="margin:0;padding-left:17px"><li>Place 10,000 keys across 10 nodes and print the per-node counts</li>
+        <li>Add an eleventh node. <b>Count exactly how many keys moved.</b></li>
+        <li>Repeat with <code>hash % N</code> and put both numbers side by side</li></ul></div>
+    <div class="hr"></div>
+    <p class="sm" style="margin:0"><b>Expected result:</b> roughly 9% moved with the ring, roughly 91% with modulo. That table is your submission.</p></div>
+</section>
+
+<!-- 35 ACT 5 -->
+<section class="slide act">
+  <div class="actno">05</div>
+  <p class="eyebrow">Act Five</p>
+  <h1>The Fleet</h1>
+  <p>When one machine is not enough to process the data, you divide and conquer. That sentence is the whole of big data.</p>
+</section>
+
+<!-- 36 COLD OPEN 5 -->
+<section class="slide">
+  <p class="eyebrow">The task</p>
+  <h2>One terabyte of text. Count how often each word appears.</h2>
+  <div class="row fill" style="gap:20px">
+    <div class="grow col" style="gap:12px">
+      <div class="card"><h3>Approach one — the obvious loop</h3>
+        <ul><li>Load the data onto one machine's disk</li>
+          <li>Read it character by character</li>
+          <li>On every space, <code>wordFreq[word] += 1</code> in an in-memory hash table</li></ul>
+        <div class="hr"></div>
+        <p class="sm">Algorithmically this is <b>O(n)</b> and completely correct. There is nothing clever left to do
+          to the algorithm.</p></div>
+      <div class="card coral step" data-s="1"><h3>And yet</h3>
+        <p>One machine reading 1 TB from disk at 200 MB/s spends <b>about 90 minutes just reading</b>, before
+          any counting. Change your mind about the analysis and you wait another 90 minutes.</p></div>
+    </div>
+    <div class="grow col" style="gap:12px">
+      <div class="card amber step" data-s="2"><h3>So: can we parallelise it?</h3>
+        <p>Yes. Add threads. And that works, right up to the point where it does not.</p></div>
+      <div class="card step" data-s="3"><h3>The ladder, and where each rung breaks</h3>
+        <table style="margin-top:4px">
+          <tr><th>Rung</th><th>Breaks because</th></tr>
+          <tr><td><b>1 thread</b></td><td>One core, one disk queue</td></tr>
+          <tr><td><b>N threads</b></td><td>Shared hash table needs locks; still one disk, one NIC, one RAM budget</td></tr>
+          <tr><td><b>N machines</b></td><td>Nothing in the language helps you any more — you must handle splitting work,
+            moving partial results, and machines dying mid-job</td></tr>
+        </table></div>
+      <div class="card mint step" data-s="4"><p><b>That last row is the entire reason big data tools exist.</b>
+        They are not faster at counting. They are good at the bookkeeping of counting on 500 computers at once,
+        on ordinary commodity hardware.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 37 MAPREDUCE -->
+<section class="slide">
+  <p class="eyebrow">The pattern</p>
+  <h2>Split, map, shuffle, reduce</h2>
+  <div class="row fill" style="gap:10px;align-items:stretch">
+    <div class="col" style="flex:1;gap:8px">
+      <span class="tag" style="text-align:center">1 · split</span>
+      <div class="card" style="flex:1;padding:12px"><p class="sm" style="margin:0">The 1 TB file already sits in blob storage
+        as thousands of blocks. Each block becomes one unit of work.</p>
+        <div class="col" style="gap:5px;margin-top:10px">
+          <div class="node" style="font-size:11px;padding:6px">block 1</div>
+          <div class="node" style="font-size:11px;padding:6px">block 2</div>
+          <div class="node" style="font-size:11px;padding:6px">block 3</div></div></div>
+    </div>
+    <span class="arrow">▶</span>
+    <div class="col step" data-s="1" style="flex:1;gap:8px">
+      <span class="tag c" style="text-align:center">2 · map</span>
+      <div class="card cyan" style="flex:1;padding:12px"><p class="sm" style="margin:0">Each worker reads <b>its own block only</b>
+        and emits pairs. No coordination with anyone.</p>
+        <pre style="margin-top:9px;font-size:11.5px;padding:9px">("the", 1)
+("ring", 1)
+("the", 1)</pre></div>
+    </div>
+    <span class="arrow step" data-s="2">▶</span>
+    <div class="col step" data-s="2" style="flex:1;gap:8px">
+      <span class="tag v" style="text-align:center">3 · shuffle</span>
+      <div class="card violet" style="flex:1;padding:12px"><p class="sm" style="margin:0">All pairs with the <b>same key</b>
+        are routed to the same reducer — across the network.</p>
+        <p class="sm" style="margin-top:9px;color:var(--violet)"><b>This step is the expensive one.</b> It is the only
+          part that moves data between machines.</p></div>
+    </div>
+    <span class="arrow step" data-s="3">▶</span>
+    <div class="col step" data-s="3" style="flex:1;gap:8px">
+      <span class="tag m" style="text-align:center">4 · reduce</span>
+      <div class="card mint" style="flex:1;padding:12px"><p class="sm" style="margin:0">Each reducer owns a slice of the
+        key space and sums its own keys.</p>
+        <pre style="margin-top:9px;font-size:11.5px;padding:9px">("the", 1402)
+("ring", 97)</pre></div>
+    </div>
+  </div>
+  <div class="card amber step" data-s="4" style="margin-top:14px"><h3>Where have you seen "route every item with the same key to the same place"?</h3>
+    <p>Two acts ago. The shuffle is a hash partitioner, and a hash partitioner is the ring. The same idea decides
+      which reducer owns <code>"the"</code> and which cache node owns <code>user:42</code>.</p></div>
+</section>
+
+<!-- 38 SPARK FLINK -->
+<section class="slide">
+  <p class="eyebrow">The tools</p>
+  <h2>Why Spark replaced MapReduce, and what Flink is for</h2>
+  <div class="row fill" style="gap:18px">
+    <div class="grow col" style="gap:12px">
+      <div class="card coral"><h3>Classic MapReduce wrote to disk between every stage</h3>
+        <p>Map → <b>disk</b> → shuffle → <b>disk</b> → reduce. An iterative job of ten stages paid that cost ten times.
+          For machine learning, which runs the same pass hundreds of times, it was unusable.</p></div>
+      <div class="card mint"><h3>Spark keeps the working set in memory</h3>
+        <p>It builds a graph of the whole computation first, optimises it as a unit, and spills to disk only when it must.
+          For iterative work the speed-up is often an order of magnitude or more.</p>
+        <div class="hr"></div>
+        <p class="sm">It also has connectors to nearly every database and queue, which is most of why it is used.</p></div>
+    </div>
+    <div class="grow col" style="gap:12px">
+      <div class="card cyan"><h3>Batch — Spark's home ground</h3>
+        <p>Combine the users, orders, payments and logistics databases every night and write the joined result into a
+          data warehouse for the analysts.</p>
+        <div class="row" style="gap:6px;margin-top:9px;align-items:center;flex-wrap:wrap">
+          <span class="tag c">4 databases</span><span class="arrow">▶</span><span class="tag">Spark</span>
+          <span class="arrow">▶</span><span class="tag m">warehouse</span></div></div>
+      <div class="card violet"><h3>Stream — where Flink is strongest</h3>
+        <p>Every user action is published to Kafka. Enrich each event with profile and payment data as it arrives,
+          and write it to an analytics store so a dashboard updates in seconds.</p>
+        <div class="row" style="gap:6px;margin-top:9px;align-items:center;flex-wrap:wrap">
+          <span class="tag c">events</span><span class="arrow">▶</span><span class="tag">Kafka</span>
+          <span class="arrow">▶</span><span class="tag v">Flink</span><span class="arrow">▶</span><span class="tag m">dashboard</span></div>
+        <p class="sm" style="margin-top:9px">Spark Structured Streaming does this too. Flink was built streaming-first and
+          handles late and out-of-order events more naturally.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 39 STACK -->
+<section class="slide">
+  <p class="eyebrow">The map</p>
+  <h2>How a modern data platform is layered</h2>
+  <div class="col fill" style="gap:9px;justify-content:center">
+    <div class="row" style="gap:10px;align-items:center">
+      <span class="tag" style="flex:0 0 150px;text-align:center">Storage</span>
+      <div class="card grow" style="padding:11px 15px"><p class="sm" style="margin:0"><b>S3, GCS, HDFS.</b>
+        Cheap bytes, no compute. Act Two, at a few petabytes.</p></div></div>
+    <div class="row step" data-s="1" style="gap:10px;align-items:center">
+      <span class="tag c" style="flex:0 0 150px;text-align:center">File format</span>
+      <div class="card grow" style="padding:11px 15px"><p class="sm" style="margin:0"><b>Parquet, ORC.</b>
+        Columnar and compressed, so a query reading 2 of 80 columns reads 2 columns off disk.</p></div></div>
+    <div class="row step" data-s="2" style="gap:10px;align-items:center">
+      <span class="tag v" style="flex:0 0 150px;text-align:center">Table format</span>
+      <div class="card grow" style="padding:11px 15px"><p class="sm" style="margin:0"><b>Iceberg, Delta Lake, Hudi.</b>
+        Adds transactions, schema changes and time travel on top of a pile of files.</p></div></div>
+    <div class="row step" data-s="3" style="gap:10px;align-items:center">
+      <span class="tag m" style="flex:0 0 150px;text-align:center">Engine</span>
+      <div class="card grow" style="padding:11px 15px"><p class="sm" style="margin:0"><b>Spark, Flink, Trino.</b>
+        The thing that actually runs your computation across the fleet.</p></div></div>
+    <div class="row step" data-s="4" style="gap:10px;align-items:center">
+      <span class="tag" style="flex:0 0 150px;text-align:center">Orchestration</span>
+      <div class="card grow" style="padding:11px 15px"><p class="sm" style="margin:0"><b>Airflow, Dagster.</b>
+        Runs job B after job A succeeded, retries failures, and alerts you at 3 am.</p></div></div>
+    <div class="row step" data-s="5" style="gap:10px;align-items:center">
+      <span class="tag r" style="flex:0 0 150px;text-align:center">Serving</span>
+      <div class="card grow" style="padding:11px 15px"><p class="sm" style="margin:0"><b>Redshift, BigQuery, Snowflake, ClickHouse.</b>
+        Fast queries for dashboards and analysts.</p></div></div>
+  </div>
+  <div class="card amber step" data-s="6"><p><b>Learn the layers, not the brand names.</b> The products in each row get replaced every few years.
+    The row itself has not changed in fifteen.</p></div>
+</section>
+
+<!-- 40 LAB 5 -->
+<section class="slide">
+  <p class="eyebrow">Lab 05</p>
+  <h2>Run a distributed engine on one laptop</h2>
+  <div class="g2 fill" style="align-content:center">
+    <div class="card mint"><h3>Task</h3>
+      <ul><li><code>pip install pyspark</code> — it runs locally, no cluster needed</li>
+        <li>Download any large public text file (a few hundred MB is plenty)</li>
+        <li>Word count in PySpark, then the same thing in plain Python</li>
+        <li>Time both, at 1, 2 and 4 local cores</li></ul></div>
+    <div class="card"><h3>Then look at the Spark UI on port 4040</h3>
+      <ul><li>Find the stage boundary — that is your shuffle</li>
+        <li>Read how many bytes crossed it</li>
+        <li>Add <code>.cache()</code> before a second action and watch the second run collapse in time</li></ul></div>
+    <div class="card amber" style="grid-column:1/-1"><h3>The honest finding to report</h3>
+      <p>On a few hundred megabytes, plain Python may well <b>win</b>. Spark's coordination has a fixed cost that only
+        pays off at scale. Writing that result down, with the numbers, is worth more than a result that flatters the tool.</p></div>
+  </div>
+</section>
+
+<!-- 41 SYNTHESIS -->
+<section class="slide">
+  <p class="eyebrow">Putting it together</p>
+  <h2>All five, in one request</h2>
+  <p class="lead">A user opens a video app and taps play. Every invention from today is involved before the first frame appears.</p>
+  <div class="col fill" style="gap:8px;justify-content:center">
+    <div class="row step" data-s="1" style="gap:12px;align-items:center">
+      <span class="tag" style="flex:0 0 118px;text-align:center">01</span>
+      <p style="margin:0"><b>HTTP</b> fetches the page. A <b>WebSocket</b> opens for the live comment stream.</p></div>
+    <div class="row step" data-s="2" style="gap:12px;align-items:center">
+      <span class="tag c" style="flex:0 0 118px;text-align:center">02</span>
+      <p style="margin:0">The video chunks are <b>objects in blob storage</b>, fetched by byte range through a CDN.</p></div>
+    <div class="row step" data-s="3" style="gap:12px;align-items:center">
+      <span class="tag m" style="flex:0 0 118px;text-align:center">03</span>
+      <p style="margin:0">The recommender checks a <b>bloom filter</b> to skip anything this user already watched.</p></div>
+    <div class="row step" data-s="4" style="gap:12px;align-items:center">
+      <span class="tag v" style="flex:0 0 118px;text-align:center">04</span>
+      <p style="margin:0">The session and view-count caches are spread across a fleet by <b>consistent hashing</b>.</p></div>
+    <div class="row step" data-s="5" style="gap:12px;align-items:center">
+      <span class="tag r" style="flex:0 0 118px;text-align:center">05</span>
+      <p style="margin:0">The play event lands in Kafka, is enriched by a <b>stream job</b>, and trains tomorrow's recommender in a <b>batch job</b>.</p></div>
+  </div>
+  <div class="card amber step" data-s="6"><h3>One frame of video. Five inventions, four of which did not exist thirty years ago.</h3></div>
+</section>
+
+<!-- 42 CLOSE -->
+<section class="slide">
+  <p class="eyebrow">Recap</p>
+  <h2>Five sentences to carry out of this room</h2>
+  <div class="col fill" style="gap:10px;justify-content:center">
+    <div class="card"><p><b>01 —</b> The expensive part of a conversation is being allowed to start one. WebSockets exist
+      so the server can start it, and so nobody pays the handshake twice.</p></div>
+    <div class="card"><p><b>02 —</b> A file on a server's disk is state, and state is what stops you adding servers.
+      Blob storage is how a file stops belonging to a machine.</p></div>
+    <div class="card"><p><b>03 —</b> A bloom filter trades certainty you did not need for memory you did. It is never
+      wrong when it says no.</p></div>
+    <div class="card"><p><b>04 —</b> <code>hash % N</code> is correct and catastrophic, because N changes. The ring
+      makes a change cost one neighbour instead of the whole fleet.</p></div>
+    <div class="card"><p><b>05 —</b> Big data tools are not fast. They are good at the bookkeeping of doing an ordinary
+      thing on five hundred ordinary machines.</p></div>
+  </div>
+  <div class="card mint"><h3>Five labs, and the number each one must produce</h3>
+    <p class="sm" style="margin:0">Requests saved by WebSocket · a file uploaded without touching your server · a measured
+      false positive rate · keys moved, ring versus modulo · Spark versus Python at three core counts.
+      Every lab ends in a number, not a screenshot.</p></div>
+</section>
+
+</div></div>
+
+<div id="grid"></div>
+
+<div id="bar">
+  <button id="bPrev" title="Previous step (←)">←</button>
+  <span id="pos">1 / 42</span>
+  <button id="bNext" title="Next step (→ or Space)">→</button>
+  <span class="sep"></span>
+  <button id="bPlay" title="Autoplay (P)">▶ Play</button>
+  <span class="sep"></span>
+  <button id="bOut" title="Zoom out (−)">−</button>
+  <span id="zlab" class="mono" style="font-size:12px;color:var(--mute);min-width:42px;text-align:center">100%</span>
+  <button id="bIn" title="Zoom in (+)">+</button>
+  <span class="sep"></span>
+  <button id="bTheme" title="Light / dark (T)">◐ Theme</button>
+  <button id="bGrid" title="All slides (G)">▦ Grid</button>
+  <button id="bFull" title="Fullscreen (F)">⛶</button>
+</div>
+
+<script>
+(function(){
+'use strict';
+var stage=document.getElementById('stage');
+var slides=Array.prototype.slice.call(stage.querySelectorAll('.slide'));
+var cur=0,step=0,zoom=1,playing=false,timer=null;
+
+function steps(i){
+  var m=0;
+  slides[i].querySelectorAll('.step').forEach(function(e){
+    var v=parseInt(e.getAttribute('data-s'),10)||1; if(v>m)m=v;
+  });
+  return m;
+}
+function paint(){
+  slides.forEach(function(s,i){ s.classList.toggle('live',i===cur); });
+  slides[cur].querySelectorAll('.step').forEach(function(e){
+    var v=parseInt(e.getAttribute('data-s'),10)||1;
+    e.classList.toggle('on',v<=step);
+  });
+  document.getElementById('pos').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('prog').style.width=((cur+1)/slides.length*100)+'%';
+  var g=document.getElementById('grid');
+  g.querySelectorAll('.gcard').forEach(function(c,i){ c.classList.toggle('cur',i===cur); });
+  if(slides[cur].id==='s-ring') ring.draw();
+}
+function go(i,s){
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  step=(s===undefined)?steps(cur):s;
+  paint();
+}
+function next(){
+  if(step<steps(cur)){ step++; paint(); }
+  else if(cur<slides.length-1){ cur++; step=0; paint(); if(steps(cur)===0) {} }
+  else stop();
+}
+function prev(){
+  if(step>0){ step--; paint(); }
+  else if(cur>0){ cur--; step=steps(cur); paint(); }
+}
+
+/* ---- fit + zoom ---- */
+function fit(){
+  var bar=70;
+  var sx=(window.innerWidth-28)/1280, sy=(window.innerHeight-28-bar)/720;
+  var f=Math.min(sx,sy);
+  stage.style.transform='scale('+(f*zoom)+')';
+  document.getElementById('zlab').textContent=Math.round(zoom*100)+'%';
+}
+window.addEventListener('resize',fit);
+function setZoom(z){ zoom=Math.max(.5,Math.min(2.6,z)); fit(); }
+
+/* ---- autoplay ---- */
+function play(){ playing=true; document.getElementById('bPlay').textContent='❚❚ Pause';
+  document.getElementById('bPlay').classList.add('p');
+  timer=setInterval(next,6000); }
+function stop(){ playing=false; document.getElementById('bPlay').textContent='▶ Play';
+  document.getElementById('bPlay').classList.remove('p');
+  if(timer){clearInterval(timer);timer=null;} }
+
+/* ---- theme ---- */
+function theme(){
+  var r=document.documentElement, c=r.getAttribute('data-theme');
+  if(!c){ c=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'; }
+  r.setAttribute('data-theme', c==='dark'?'light':'dark');
+}
+
+/* ---- grid ---- */
+var gridEl=document.getElementById('grid');
+slides.forEach(function(s,i){
+  var h=s.querySelector('h1,h2');
+  var b=document.createElement('button');
+  b.className='gcard';
+  b.innerHTML='<div class="gn">'+String(i+1).padStart(2,'0')+'</div><div class="gt"></div>';
+  b.querySelector('.gt').textContent=h?h.textContent:'—';
+  b.addEventListener('click',function(){ gridEl.classList.remove('on'); go(i,0); });
+  gridEl.appendChild(b);
+});
+
+document.getElementById('bNext').onclick=next;
+document.getElementById('bPrev').onclick=prev;
+document.getElementById('bPlay').onclick=function(){ playing?stop():play(); };
+document.getElementById('bIn').onclick=function(){ setZoom(zoom+.15); };
+document.getElementById('bOut').onclick=function(){ setZoom(zoom-.15); };
+document.getElementById('bTheme').onclick=theme;
+document.getElementById('bGrid').onclick=function(){ gridEl.classList.toggle('on'); };
+document.getElementById('bFull').onclick=function(){
+  if(document.fullscreenElement) document.exitFullscreen&&document.exitFullscreen();
+  else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(function(){});
+};
+
+document.addEventListener('keydown',function(e){
+  if(e.target.tagName==='INPUT') { if(e.key==='Enter') document.getElementById('bfAdd').click(); return; }
+  var k=e.key;
+  if(k==='ArrowRight'||k===' '){ e.preventDefault(); stop(); next(); }
+  else if(k==='ArrowLeft'){ e.preventDefault(); stop(); prev(); }
+  else if(k==='ArrowDown'||k==='PageDown'){ e.preventDefault(); stop(); go(cur+1,0); }
+  else if(k==='ArrowUp'||k==='PageUp'){ e.preventDefault(); stop(); go(cur-1,0); }
+  else if(k==='p'||k==='P'){ playing?stop():play(); }
+  else if(k==='t'||k==='T'){ theme(); }
+  else if(k==='g'||k==='G'){ gridEl.classList.toggle('on'); }
+  else if(k==='f'||k==='F'){ document.getElementById('bFull').click(); }
+  else if(k==='+'||k==='='){ setZoom(zoom+.15); }
+  else if(k==='-'||k==='_'){ setZoom(zoom-.15); }
+  else if(k==='0'){ setZoom(1); }
+  else if(k==='Escape'){ gridEl.classList.remove('on'); stop(); }
+  else if(k==='Home'){ go(0,0); }
+  else if(k==='End'){ go(slides.length-1,0); }
+});
+
+/* ================= STATIC 8-BIT DEMO ================= */
+(function(){
+  var b=document.getElementById('demoBits'), x=document.getElementById('demoIdx');
+  for(var i=0;i<8;i++){
+    var d=document.createElement('div');
+    d.className='bit'+((i===2||i===6)?' set':'');
+    d.textContent=(i===2||i===6)?'1':'0';
+    b.appendChild(d);
+    var l=document.createElement('div'); l.className='bitidx'; l.textContent=i; x.appendChild(l);
+  }
+})();
+
+/* ================= BLOOM FILTER WIDGET ================= */
+var bloom=(function(){
+  var M=32,K=3,bits=new Uint8Array(M),real={},count=0,fp=0;
+  var elB=document.getElementById('bfBits'), elI=document.getElementById('bfIdx');
+  for(var i=0;i<M;i++){
+    var d=document.createElement('div'); d.className='bit'; d.textContent='0'; elB.appendChild(d);
+    var l=document.createElement('div'); l.className='bitidx'; l.textContent=i; elI.appendChild(l);
+  }
+  var cells=Array.prototype.slice.call(elB.children);
+
+  function h(s,seed){
+    var v=2166136261^seed*374761393;
+    for(var i=0;i<s.length;i++){ v^=s.charCodeAt(i); v=Math.imul(v,16777619); }
+    return Math.abs(v)%M;
+  }
+  function idx(s){ return [h(s,1),h(s,2),h(s,3)]; }
+  function clearMarks(){ cells.forEach(function(c){ c.classList.remove('probe','flash'); }); }
+  function render(){
+    var set=0;
+    for(var i=0;i<M;i++){
+      cells[i].classList.toggle('set',!!bits[i]);
+      cells[i].textContent=bits[i]?'1':'0';
+      if(bits[i])set++;
+    }
+    document.getElementById('bfN').textContent=count;
+    document.getElementById('bfBitsSet').textContent=set;
+    var p=Math.pow(set/M,K)*100;
+    document.getElementById('bfFpp').textContent=p.toFixed(1)+'%';
+    document.getElementById('bfFound').textContent=fp;
+  }
+  function verdict(title,sub,color){
+    var v=document.getElementById('bfVerdict');
+    v.className='card grow '+(color||'');
+    v.style.display='grid';
+    v.innerHTML='<div><div class="big" style="font-size:30px">'+title+'</div><div class="statlab">'+sub+'</div></div>';
+  }
+  function add(w){
+    w=(w||'').trim().toLowerCase(); if(!w) return;
+    var ix=idx(w); clearMarks();
+    document.getElementById('bfHash').textContent='h₁='+ix[0]+'  h₂='+ix[1]+'  h₃='+ix[2];
+    ix.forEach(function(i){ bits[i]=1; cells[i].classList.add('probe','flash'); });
+    if(!real[w]){ real[w]=1; count++; }
+    render();
+    verdict('Added &nbsp;<span class="mono">'+w+'</span>','Three bits set: '+ix.join(', ')+'. Nothing about the word itself was stored.','mint');
+    setTimeout(clearMarks,1400);
+  }
+  function check(w){
+    w=(w||'').trim().toLowerCase(); if(!w) return;
+    var ix=idx(w); clearMarks();
+    document.getElementById('bfHash').textContent='h₁='+ix[0]+'  h₂='+ix[1]+'  h₃='+ix[2];
+    ix.forEach(function(i){ cells[i].classList.add('probe'); });
+    var all=ix.every(function(i){ return bits[i]===1; });
+    if(!all){
+      verdict('DEFINITELY NOT PRESENT','At least one of bits '+ix.join(', ')+' is 0. No stored word could have left it that way.','mint');
+    } else if(real[w]){
+      verdict('MAYBE PRESENT','All three bits are 1 — and it genuinely is in the filter. You would still have to go and verify.','amber');
+    } else {
+      fp++; render();
+      verdict('FALSE POSITIVE','All three bits are 1, but <span class="mono">'+w+'</span> was never added. Other words set those bits. This is the price.','coral');
+    }
+    setTimeout(clearMarks,2200);
+  }
+  document.getElementById('bfAdd').onclick=function(){ add(document.getElementById('bfIn').value); };
+  document.getElementById('bfChk').onclick=function(){ check(document.getElementById('bfIn').value); };
+  document.getElementById('bfAuto').onclick=function(){
+    ['chennai','kolkata','jaipur','surat','indore','patna'].forEach(function(w,i){ setTimeout(function(){ add(w); },i*220); });
+  };
+  document.getElementById('bfRst').onclick=function(){
+    bits=new Uint8Array(M); real={}; count=0; fp=0; clearMarks(); render();
+    document.getElementById('bfHash').textContent='';
+    verdict('Filter cleared','Every query now answers "definitely not present".','');
+  };
+  render();
+  return {};
+})();
+
+/* ================= PROTOCOL RACE WIDGET ================= */
+(function(){
+  var DUR=20, EVENTS=[4.2,11.6,17.1];
+  var poll=document.getElementById('pollLane'), ws=document.getElementById('wsLane');
+  var raf=null,t0=null,running=false;
+
+  function build(){
+    poll.innerHTML=''; ws.innerHTML='';
+    // polling ticks
+    for(var s=1;s<=DUR;s++){
+      var d=document.createElement('div');
+      d.className='ptick'; d.dataset.t=s;
+      d.style.cssText='position:absolute;bottom:0;width:7px;height:18px;border-radius:2px;background:var(--edge);transition:.2s;left:'+(s/DUR*100)+'%';
+      poll.appendChild(d);
+    }
+    // ws persistent connection bar
+    var bar=document.createElement('div');
+    bar.style.cssText='position:absolute;bottom:8px;left:0;width:100%;height:4px;border-radius:2px;background:var(--mint);opacity:.35';
+    ws.appendChild(bar);
+    EVENTS.forEach(function(e){
+      var m=document.createElement('div');
+      m.className='wmark'; m.dataset.t=e;
+      m.style.cssText='position:absolute;bottom:0;width:9px;height:30px;border-radius:2px;background:var(--edge);transition:.2s;left:'+(e/DUR*100)+'%';
+      ws.appendChild(m);
+      var m2=document.createElement('div');
+      m2.className='emark'; m2.dataset.t=e;
+      m2.style.cssText='position:absolute;bottom:0;width:2px;height:40px;background:var(--violet);left:'+(e/DUR*100)+'%';
+      poll.appendChild(m2);
+    });
+    var ph=document.createElement('div');
+    ph.id='ph1'; ph.style.cssText='position:absolute;top:0;bottom:0;width:2px;background:var(--cyan);left:0';
+    poll.appendChild(ph);
+    var ph2=document.createElement('div');
+    ph2.id='ph2'; ph2.style.cssText='position:absolute;top:0;bottom:0;width:2px;background:var(--cyan);left:0';
+    ws.appendChild(ph2);
+    reset();
+  }
+  function reset(){
+    document.getElementById('rqN').textContent='0';
+    document.getElementById('wsN').textContent='0';
+    document.getElementById('dlN').textContent='—';
+    document.getElementById('pollStat').textContent='0 requests · 0 wasted';
+    document.getElementById('wsStat').textContent='1 connection · 0 messages';
+    poll.querySelectorAll('.ptick').forEach(function(d){ d.style.background='var(--edge)'; d.style.height='18px'; });
+    ws.querySelectorAll('.wmark').forEach(function(d){ d.style.background='var(--edge)'; });
+    var a=document.getElementById('ph1'),b=document.getElementById('ph2');
+    if(a)a.style.left='0'; if(b)b.style.left='0';
+  }
+  function frame(ts){
+    if(!t0)t0=ts;
+    var t=(ts-t0)/1000*2; // 2x speed: 20 sim-seconds in 10 real
+    if(t>DUR){ t=DUR; running=false; }
+    var pc=t/DUR*100;
+    document.getElementById('ph1').style.left=pc+'%';
+    document.getElementById('ph2').style.left=pc+'%';
+    var req=0,wasted=0,delays=[];
+    poll.querySelectorAll('.ptick').forEach(function(d){
+      var tt=+d.dataset.t;
+      if(tt<=t){
+        req++;
+        var fresh=EVENTS.some(function(e){ return e<tt && e>tt-1; });
+        if(fresh){ d.style.background='var(--mint)'; d.style.height='30px'; }
+        else { d.style.background='var(--coral)'; wasted++; }
+      }
+    });
+    var msgs=0;
+    ws.querySelectorAll('.wmark').forEach(function(d){
+      if(+d.dataset.t<=t){ d.style.background='var(--mint)'; msgs++; }
+    });
+    EVENTS.forEach(function(e){ if(e<=t){ delays.push(Math.ceil(e)-e); } });
+    document.getElementById('rqN').textContent=req;
+    document.getElementById('wsN').textContent=wasted;
+    document.getElementById('pollStat').textContent=req+' requests · '+wasted+' wasted';
+    document.getElementById('wsStat').textContent='1 connection · '+msgs+' messages';
+    if(delays.length){
+      var avg=delays.reduce(function(a,b){return a+b;},0)/delays.length;
+      document.getElementById('dlN').innerHTML=Math.round(avg*1000)+' ms <span style="font-size:18px;color:var(--mute)">vs</span> ~0 ms';
+    }
+    if(running) raf=requestAnimationFrame(frame);
+    else document.getElementById('raceGo').textContent='▶ Run again';
+  }
+  document.getElementById('raceGo').onclick=function(){
+    if(raf)cancelAnimationFrame(raf);
+    reset(); t0=null; running=true;
+    this.textContent='running…';
+    raf=requestAnimationFrame(frame);
+  };
+  document.getElementById('raceRst').onclick=function(){
+    if(raf)cancelAnimationFrame(raf); running=false; reset();
+    document.getElementById('raceGo').textContent='▶ Run';
+  };
+  build();
+})();
+
+/* ================= CONSISTENT HASHING RING ================= */
+var ring=(function(){
+  var SLOTS=64, R=128, CX=180, CY=180;
+  var COLORS=['#E8A33D','#2F9BC4','#5EC48F','#B07FE8','#E87F93','#7FC4C4'];
+  var KEYS=['user:7','cart:19','sess:3','img:88','ord:42','feed:5','pay:61','tag:12',
+            'doc:27','vid:34','msg:50','job:9','rate:71','geo:23','pref:46','log:58'];
+  var nodes=[], vnodes=false, lastOwners=null, nextId=0;
+
+  function hs(s){
+    var v=2166136261;
+    for(var i=0;i<s.length;i++){ v^=s.charCodeAt(i); v=Math.imul(v,16777619); }
+    return Math.abs(v)%SLOTS;
+  }
+  function points(){
+    var p=[];
+    nodes.forEach(function(n,i){
+      var reps=vnodes?4:1;
+      for(var r=0;r<reps;r++){ p.push({slot:hs(n.name+'#'+r),node:i}); }
+    });
+    p.sort(function(a,b){ return a.slot-b.slot; });
+    return p;
+  }
+  function owners(){
+    var p=points(), o={};
+    if(!p.length){ KEYS.forEach(function(k){ o[k]=-1; }); return o; }
+    KEYS.forEach(function(k){
+      var h=hs(k), f=null;
+      for(var i=0;i<p.length;i++){ if(p[i].slot>=h){ f=p[i]; break; } }
+      if(!f) f=p[0];
+      o[k]=f.node; o[k+'@']=f.slot;
+    });
+    return o;
+  }
+  function modOwners(n){
+    var o={}; KEYS.forEach(function(k){ o[k]=n>0?hs(k)%n:-1; }); return o;
+  }
+  function diff(a,b){ var c=0; KEYS.forEach(function(k){ if(a[k]!==b[k])c++; }); return c; }
+
+  function polar(slot,r){
+    var a=(slot/SLOTS)*Math.PI*2 - Math.PI/2;
+    return [CX+Math.cos(a)*r, CY+Math.sin(a)*r];
+  }
+  function draw(){
+    var svg=document.getElementById('ringSvg'); if(!svg) return;
+    var o=owners(), p=points(), s='';
+    s+='<circle cx="'+CX+'" cy="'+CY+'" r="'+R+'" fill="none" stroke="var(--edge)" stroke-width="2"/>';
+    for(var t=0;t<SLOTS;t+=8){
+      var a=polar(t,R-5), b=polar(t,R+5);
+      s+='<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="var(--edge)" stroke-width="1.5"/>';
+      var l=polar(t,R-17);
+      s+='<text x="'+l[0].toFixed(1)+'" y="'+(l[1]+3.5).toFixed(1)+'" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="var(--mute)">'+t+'</text>';
+    }
+    // key -> owning node arc chord
+    KEYS.forEach(function(k){
+      if(o[k]<0) return;
+      var kp=polar(hs(k),R-40), np=polar(o[k+'@'],R), col=COLORS[o[k]%COLORS.length];
+      s+='<line x1="'+kp[0].toFixed(1)+'" y1="'+kp[1].toFixed(1)+'" x2="'+np[0].toFixed(1)+'" y2="'+np[1].toFixed(1)+'" stroke="'+col+'" stroke-width="1.4" opacity="0.45"/>';
+    });
+    // nodes
+    p.forEach(function(x){
+      var np=polar(x.slot,R), col=COLORS[x.node%COLORS.length];
+      s+='<circle cx="'+np[0].toFixed(1)+'" cy="'+np[1].toFixed(1)+'" r="'+(vnodes?5.5:8)+'" fill="'+col+'" stroke="var(--panel)" stroke-width="2"/>';
+      if(!vnodes){
+        var lp=polar(x.slot,R+20);
+        s+='<text x="'+lp[0].toFixed(1)+'" y="'+(lp[1]+4).toFixed(1)+'" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="'+col+'">'+nodes[x.node].name+'</text>';
+      }
+    });
+    // keys
+    KEYS.forEach(function(k){
+      var kp=polar(hs(k),R-40), col=o[k]>=0?COLORS[o[k]%COLORS.length]:'#8094AD';
+      s+='<circle cx="'+kp[0].toFixed(1)+'" cy="'+kp[1].toFixed(1)+'" r="4.5" fill="'+col+'" stroke="var(--panel)" stroke-width="1.5"/>';
+    });
+    s+='<text x="'+CX+'" y="'+(CY-4)+'" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="22" font-weight="700" fill="var(--ink)">'+nodes.length+'</text>';
+    s+='<text x="'+CX+'" y="'+(CY+14)+'" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="var(--mute)">nodes</text>';
+    svg.innerHTML=s;
+
+    // load bars
+    var cnt={}; nodes.forEach(function(n,i){ cnt[i]=0; });
+    KEYS.forEach(function(k){ if(o[k]>=0) cnt[o[k]]++; });
+    var h='<h3 style="margin-bottom:8px">Load per node</h3>';
+    nodes.forEach(function(n,i){
+      var pct=(cnt[i]/KEYS.length*100);
+      h+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:5px">'+
+         '<span class="mono" style="font-size:11px;width:26px;color:'+COLORS[i%COLORS.length]+';font-weight:700">'+n.name+'</span>'+
+         '<div style="flex:1;height:11px;background:var(--panel);border:1px solid var(--edge);border-radius:6px;overflow:hidden">'+
+         '<div style="height:100%;width:'+pct.toFixed(0)+'%;background:'+COLORS[i%COLORS.length]+'"></div></div>'+
+         '<span class="mono" style="font-size:11px;width:40px;text-align:right;color:var(--mute)">'+cnt[i]+' key'+(cnt[i]===1?'':'s')+'</span></div>';
+    });
+    if(!nodes.length) h+='<p class="sm" style="margin:0;color:var(--mute)">No nodes. Every key is homeless.</p>';
+    document.getElementById('rDist').innerHTML=h;
+  }
+  function act(fn,label){
+    var before=owners(), nBefore=nodes.length;
+    fn();
+    var after=owners();
+    var moved=nodes.length&&nBefore?diff(before,after):0;
+    var mb=modOwners(nBefore), ma=modOwners(nodes.length);
+    var modMoved=(nBefore&&nodes.length)?diff(mb,ma):0;
+    document.getElementById('rMoved').textContent=moved+' / 16';
+    document.getElementById('rModN').textContent=modMoved+' / 16';
+    document.getElementById('rNote').innerHTML=label+' &nbsp;Consistent hashing moved <b>'+moved+'</b> of 16 keys. '+
+      'Plain <code>hash % N</code> would have moved <b>'+modMoved+'</b>.';
+    draw();
+  }
+  function reset(){
+    nodes=[]; nextId=0;
+    ['n0','n1','n2'].forEach(function(n){ nodes.push({name:n}); nextId++; });
+    document.getElementById('rMoved').textContent='—';
+    document.getElementById('rModN').textContent='—';
+    document.getElementById('rNote').innerHTML='Press <b>Add node</b> and compare the two counters. Then switch virtual nodes on and watch the load bars even out.';
+    draw();
+  }
+  document.getElementById('rAdd').onclick=function(){
+    if(nodes.length>=6){ document.getElementById('rNote').textContent='Six nodes is enough for one slide.'; return; }
+    act(function(){ nodes.push({name:'n'+nextId}); nextId++; },'<b>Node added.</b>');
+  };
+  document.getElementById('rDel').onclick=function(){
+    if(nodes.length<=1){ document.getElementById('rNote').textContent='Keep at least one node, or every key is homeless.'; return; }
+    act(function(){ nodes.pop(); },'<b>Node removed.</b>');
+  };
+  document.getElementById('rVn').onclick=function(){
+    vnodes=!vnodes;
+    this.textContent='Virtual nodes: '+(vnodes?'on (4 each)':'off');
+    document.getElementById('rNote').innerHTML=vnodes
+      ? '<b>Virtual nodes on.</b> Each node now claims four positions, so the arcs it owns are smaller and more numerous — and the load bars even out. Production systems use 100 to 200 per node.'
+      : '<b>Virtual nodes off.</b> One position per node, so a node can own a large arc purely by accident.';
+    draw();
+  };
+  document.getElementById('rRst').onclick=reset;
+  reset();
+  return {draw:draw};
+})();
+
+/* boot */
+go(0,0);
+fit();
+})();
+</script>
+
+</body></html>
